@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부도 예측을 넘어 승인 기준으로: 설명 검증과 수익 기반 컷오프 · 선택형 발표 자료</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0B7F5C;--gd:#0A5C43;--gt:#EAF4EF;--bg:#F5F6F5;--ink:#1c2420;--mut:#5b6762;--line:#dfe5e2;--red:#B3412E;--redt:#FBEDEA;--amb:#9A6700;--ambt:#FFF4D6;--card:#fff;--r:14px;color-scheme:light}
+*{box-sizing:border-box}
+html,body{word-break:keep-all;overflow-wrap:anywhere;margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #7fc8ae;outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.top h1{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em;flex:1;min-width:180px}
+.seg{display:inline-flex;background:rgba(255,255,255,.16);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:#fff;padding:6px 16px;border-radius:999px;font-weight:500;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--gd);font-weight:700}
+.timer{display:none;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:14px}
+.timer b{font-size:18px;font-weight:700;min-width:56px;text-align:center}
+.timer button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:8px;padding:3px 10px;font-size:13px}
+body[data-mode=present] .timer{display:inline-flex}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 20px 0;max-width:1760px;margin:0 auto}
+.tab{flex:1 1 0;min-width:112px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:12px 12px 0 0;padding:9px 16px;font-weight:500;font-size:14px;color:var(--mut);white-space:nowrap}
+.tab small{display:block;font-size:11px;color:var(--g);font-weight:700;letter-spacing:.04em}
+.tab[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tab[aria-selected=true] small{color:#c9eadd}
+.wrap{max-width:1760px;margin:0 auto;padding:0 20px 60px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0 var(--r) var(--r) var(--r);padding:28px 30px;margin-top:-1px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--g);font-weight:700;font-size:14px;letter-spacing:.02em}
+.eyebrow:after{content:"";flex:1;height:1px;background:#bfdccf}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.3;margin:8px 0 18px;letter-spacing:-.02em;font-weight:900}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:0 1px 2px rgba(10,60,45,.05)}
+.card.t{background:var(--gt);border-color:#cfe5da}
+.card.r{background:var(--redt);border-color:#f0cdc6}
+.card.a{background:var(--ambt);border-color:#ecd9a0}
+.metric{background:var(--gt);border:1px solid #cfe5da;border-radius:var(--r);padding:14px 16px}
+.metric .mv{font-size:clamp(24px,3.2vw,34px);font-weight:900;color:var(--gd);line-height:1.15;letter-spacing:-.02em}
+.metric .ml{font-size:13px;color:var(--mut);margin-top:2px}
+.metric.r{background:var(--redt);border-color:#f0cdc6}.metric.r .mv{color:var(--red)}
+.call{background:var(--g);color:#fff;border-radius:var(--r);padding:14px 18px;font-weight:500;margin-top:16px}
+.call b{font-weight:900}
+.note{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--gt);color:var(--gd);margin-right:6px}
+.tag.w{background:var(--ambt);color:var(--amb)}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:520px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:8px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--gt);color:var(--gd);font-weight:700;white-space:nowrap;z-index:1}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+tr.hl td{background:#f2faf6}
+.bars{display:grid;gap:9px}
+.brow{display:grid;grid-template-columns:minmax(170px,330px) 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.brow .tr{height:20px;background:#eef2f0;border-radius:6px;overflow:hidden}
+.brow .fi{height:100%;background:var(--g);border-radius:6px}
+.brow .fi.r{background:var(--red)}
+.brow .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.fs{flex:1 1 112px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;position:relative}
+.fs .n{font-size:26px;font-weight:900;color:var(--gd);line-height:1.1}
+.fs .c{font-size:12.5px;color:var(--mut)}
+.fs .d{font-size:12px;font-weight:700;color:var(--g)}
+.fs.f{background:var(--g);border-color:var(--g)}.fs.f .n,.fs.f .c,.fs.f .d,.fs.f .w{color:#fff}
+.acc{display:grid;gap:10px;margin-top:18px}
+.ai{border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}
+.ah{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:0;padding:14px 18px}
+.ah:hover{background:#f7fbf9}
+.ah .tt{flex:1}.ah .tt b{display:block;font-size:16px}.ah .tt span{font-size:13px;color:var(--mut)}
+.ah .ch{width:26px;height:26px;border-radius:50%;background:var(--gt);color:var(--gd);display:grid;place-items:center;font-weight:900;transition:transform .2s}
+.ah[aria-expanded=true] .ch{transform:rotate(45deg);background:var(--g);color:#fff}
+.ab{display:none;padding:4px 18px 18px;border-top:1px solid var(--line)}
+.ai.open .ab{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:13px;color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.srch{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;min-width:220px;margin:0 0 10px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:6px;font-size:13px}
+.pair .x{background:var(--redt);border:1px solid #f0cdc6;border-radius:8px;padding:5px 9px;text-decoration:line-through;text-decoration-color:#b3412e88;word-break:break-all}
+.pair .k{background:var(--gt);border:1px solid #cfe5da;border-radius:8px;padding:5px 9px;word-break:break-all;font-weight:500}
+.pair .a{color:var(--mut);font-size:12px;text-align:center}
+.pair i{display:block;font-style:normal;font-size:11px;color:var(--mut)}
+.qbar{margin-top:14px}
+.qbtn{border:1px dashed var(--g);background:#fff;color:var(--gd);border-radius:999px;padding:8px 18px;font-weight:700}
+.qbtn:hover{background:var(--gt)}
+.ql{margin-top:10px}
+.ql[hidden]{display:none}
+.edit:empty:before{content:attr(data-ph);color:#8a9a94}
+.edit{border-bottom:1px dashed #9ab;min-width:120px;display:inline-block;outline:none}
+/* present */
+.stage{max-width:1760px;margin:18px auto 0;padding:0 20px}
+.slide{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3.4vw,44px);min-height:min(66vh,620px);box-shadow:0 6px 24px rgba(10,60,45,.08);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide h2{font-size:clamp(26px,3.8vw,42px)}
+.slide .big{font-size:clamp(17px,1.9vw,22px)}
+.ctl{max-width:1760px;margin:14px auto 40px;padding:0 20px;display:flex;align-items:center;gap:14px}
+.ctl .btn{border:1px solid var(--g);background:#fff;color:var(--gd);border-radius:12px;padding:10px 20px;font-weight:700}
+.ctl .btn.p{background:var(--g);color:#fff}
+.ctl .btn[disabled]{opacity:.35;cursor:default}
+.dots{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots button{width:30px;height:8px;border-radius:99px;border:0;background:#cfdcd6;padding:0}
+.dots button[aria-current=true]{background:var(--g);width:46px}
+.tm{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+.hint{font-size:12px;color:var(--mut)}
+.asis{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:14px 0}
+.asis.w{grid-template-columns:1fr auto 1.8fr;align-items:stretch}.asis.w .card{display:flex;flex-direction:column;justify-content:center}.asis.w .tb{text-align:left}.asis.w .tb ul{margin:8px 0 0;font-size:15px}.asis .ar{font-size:30px;color:var(--g);font-weight:900}
+.asis .card,.asis+.grid .card{text-align:center}
+.asis .card h3{font-size:18px;letter-spacing:.06em}
+.asis .card b{font-size:clamp(17px,1.8vw,21px)}
+@media(max-width:760px){.asis.w{grid-template-columns:1fr}.grid[style]{grid-template-columns:1fr!important}.tab{flex:0 0 auto;min-width:0}.grid>*,.slide *{min-width:0}.sw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.asis{grid-template-columns:1fr}.asis .ar{transform:rotate(90deg);text-align:center}.pairs{grid-template-columns:1fr}.brow{grid-template-columns:100px 1fr 70px}.panel{padding:20px 16px}}
+.more{margin-top:22px}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mh h3{font-size:18px}.mh small{font-weight:500;color:var(--mut);font-size:13px;margin-left:6px}
+.btn.s{border:1px solid var(--g);background:#fff;color:var(--gd);border-radius:10px;padding:6px 14px;font-weight:700;font-size:13px}
+.dsec{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,28px);box-shadow:0 4px 16px rgba(10,60,45,.05)}
+.dsec h3{font-size:19px;margin-bottom:14px}.dsec h3 span{font-weight:500;font-size:14px;color:var(--mut);margin-left:10px}
+.ph{padding:18px 6px 0}.ph h2{font-size:clamp(26px,3.8vw,42px);margin:6px 0 0}
+.qchip{background:var(--g);color:#fff;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:700;margin-right:10px;white-space:nowrap}
+.qbox,.abox{display:flex;flex-direction:column;gap:3px;border-radius:12px;padding:12px 18px;margin:12px 0 16px;font-size:15px;line-height:1.5}
+.qbox{background:#eef6ff;border:1px solid #bcd6f2}.qbox b{color:#17497c;font-size:16.5px}.qbox span{color:#415a73}
+.abox{background:#fff6dc;border:2px solid #e0ad2b;margin-top:18px}.abox b{color:#6b4a00;font-size:17px}.abox span{color:#4d4020}
+.gstrip{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.gbox{border-radius:10px;padding:8px 2px;text-align:center;font-size:12px;border:1px solid;display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.gbox b{font-size:16px}.gbox small{opacity:.75}.gbox em{font-style:normal;font-size:12px;opacity:.85}
+.gbox.ok{background:#dff1e8;border-color:#8fc9ad;color:#0b4a37}.gbox.te{background:#fff2cf;border-color:#e0ad2b;color:#6b4a00}.gbox.no{background:#f4dcd7;border-color:#d89a90;color:#7b2a1f}
+.cases{margin-bottom:14px}
+.vtab .tw{max-height:none}.vtab .tw:first-of-type td:first-child{white-space:nowrap}.vtab .tw:first-of-type td:nth-child(2){text-align:center}.vi{display:inline-block;margin:2px 14px 2px 0;font-size:13.5px}.sf{color:#c0392b;margin-left:2px}
+.bl{margin:4px 0 0;padding-left:20px;display:grid;gap:5px;line-height:1.55}.bl li::marker{color:var(--g)}.call .bl li::marker{color:#c9eadd}.note .bl{margin:0}
+.dm-m{display:none}@media(max-width:760px){.dm-d{display:none}.dm-m{display:block}}
+.fs .w{font-size:11.5px;color:#555;margin-top:6px;line-height:1.4}
+.flow .fs{flex:1 1 150px}
+.prac{display:flex;gap:10px;align-items:flex-start;background:#fff8e6;border-left:4px solid #e0a526;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14.5px}
+.prac b{background:#e0a526;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;white-space:nowrap;margin-top:2px}
+.tv{display:flex;border-radius:10px;overflow:hidden;margin:0 0 8px;font-size:13px}
+.tv>div{padding:10px 14px}.tv b{display:block;font-size:14px}
+.tv .tr{flex:1;background:var(--g);color:#fff}.tv .va{flex:0 0 30%;background:#f0b44c;color:#4a3000}
+.lt .card,.lt .card *{text-align:left}.lt .card h3{text-align:left}
+.asis .card.gy{background:#f1f3f2;border-color:#dde2e0;color:#4b5651}.asis .card.gy h3{color:#7a8680}
+.asis .card.gs{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 4px 14px rgba(11,127,92,.25)}.asis .card.gs h3{color:#bfeadb}.asis .card.gs .mut{color:#d4f1e6}
+.asis .card.gy .mut{color:#7a8680}
+.lt .card{border-top:4px solid var(--g)}
+.mw .metric{background:#fff;border:1px solid var(--line)}
+.dm{display:grid;grid-template-columns:1fr auto 1fr auto .8fr;gap:12px;align-items:stretch}
+.dm .f{background:#fff;border:1px solid var(--line);border-top:4px solid var(--g);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.dm .f .k{font-size:11px;font-weight:700;color:var(--g);letter-spacing:.04em;margin-bottom:4px}
+.dm .f b{font-size:18px;color:var(--gd)}.dm .f .s{font-size:14px;margin-top:4px}.dm .f .n{font-size:12.5px;color:var(--mut);margin-top:2px}
+.dm .op{align-self:center;font-size:28px;font-weight:800;color:var(--g)}
+.dm .res{background:var(--g);color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.dm .res .big{font-size:38px;font-weight:900;line-height:1.1;margin:2px 0}.dm .res .sm{font-size:13px;color:#d4f1e6}
+.dmu{margin-top:18px}.dmu .t{font-size:14px;font-weight:700;color:#555;margin-bottom:8px}.dmu .t span{font-weight:400;color:#888}
+.dmu .cs{display:flex;flex-wrap:wrap;gap:8px}
+.dmu .cp{background:#f1f3f2;border:1px solid #dde2e0;color:#6b7772;border-radius:999px;padding:6px 14px;font-size:13px}
+.dmu .cp.am{background:#fdf3dc;border-color:#e3c677;color:#8a5d00}.dmu .cp i{font-style:normal;font-size:12px;opacity:.85;margin-left:6px}
+@media(max-width:760px){.dm{grid-template-columns:1fr}.dm .op{text-align:center;transform:rotate(90deg);justify-self:center}}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:26px;align-items:start}
+.rail{border-left:1px solid var(--line);padding-left:16px;position:sticky;top:58px}
+.rail h4{font-size:12px;color:var(--mut);margin:0 0 10px;letter-spacing:.04em;font-weight:700}
+.rail .rp{font-size:12px;color:var(--g);font-weight:700;margin:-6px 0 10px}.rail .rm{font-size:11.5px;color:#9aa5a0;margin:0 0 8px}
+.ri{background:#f6f9f7;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.ri.cur{background:#fff;border-color:var(--g);box-shadow:0 2px 8px rgba(11,127,92,.12)}
+.ri .l{font-size:11px;color:var(--g);font-weight:700}.ri .b{font-size:14px;font-weight:800;color:var(--gd);line-height:1.25;margin-top:2px}.ri .s{font-size:11.5px;color:var(--mut);margin-top:1px}.ri svg{display:block;margin-top:6px}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.main{min-width:0;max-width:100%}.rail{border-left:0;padding-left:0;position:static;display:flex;gap:8px;overflow-x:auto;align-items:stretch;border-top:1px solid var(--line);padding-top:12px}.rail h4,.rail .rp{font-size:12px;color:var(--g);font-weight:700;margin:-6px 0 10px}.rail .rm{display:none}.ri{flex:0 0 150px;margin:0}}
+@media(max-width:900px){.rail h4,.rail .rm,.rail .rp{display:none}}
+@media(max-width:760px){.tw table{width:max-content;min-width:100%}.tw td,.tw th{overflow-wrap:normal;word-break:keep-all}.gstrip{grid-template-columns:repeat(5,1fr)}}
+.nb .brow{grid-template-columns:minmax(0,46%) minmax(0,1fr) 44px;gap:8px;font-size:13px}.nb .brow .tr{min-width:40px}
+.one>.grid.g2{grid-template-columns:minmax(0,1fr)}.one>.grid.g2>.grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.one>.grid.g2>.grid{grid-template-columns:minmax(0,1fr)}}
+.nm .tw{max-height:none}.nm td:first-child{white-space:nowrap}
+</style>
+</head>
+<body data-mode="present">
+<header class="top">
+  <h1>부도 예측을 넘어 승인 기준으로 <span style="font-weight:400;opacity:.85">· 설명 검증과 수익 기반 컷오프</span></h1>
+</header>
+<div class="tabs" id="tabs" role="tablist" aria-label="단계 선택"></div>
+<div id="present"><div class="stage"><div id="slide"></div></div>
+  <div class="ctl"><button class="btn" id="prev" type="button">← 이전</button><div class="dots" id="dots"></div><button class="btn p" id="next" type="button">다음 →</button></div>
+  <div class="tm" id="tm"></div>
+  <div class="tm hint">← → 키 또는 스페이스로 넘깁니다 · 표가 큰 항목은 “자세히 보기”에 접어 두었습니다</div>
+</div>
+<script>
+"use strict";
+/* ---------- 작은 부품 ---------- */
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const metric=(v,l,cls)=>`<div class="metric ${cls||""}"><div class="mv">${v}</div><div class="ml">${l}</div></div>`;
+const metrics=(a,c)=>`<div class="grid ${c||"g3"}">${a.map(x=>metric(x[0],x[1],x[2])).join("")}</div>`;
+const bl=a=>`<ul class="bl">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const call=t=>`<div class="call">${Array.isArray(t)?bl(t):t}</div>`;
+const card=(t,b,c)=>`<div class="card ${c||""}"><h3>${t}</h3><div>${Array.isArray(b)?bl(b):b}</div></div>`;
+function table(head,rows,o){o=o||{};const nc=o.num||[];
+  return `<div class="tw"><table><thead><tr>${head.map((h,i)=>`<th class="${nc.includes(i)?"n":""}">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.hl?"hl":""}">${(r.c||r).map((c,i)=>`<td class="${nc.includes(i)?"n":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function bars(items,o){o=o||{};return `<div class="bars">${items.map(x=>{const w=Math.max(1,Math.min(100,(x.v-(o.min||0))/((o.max||100)-(o.min||0))*100));return `<div class="brow"><div>${x.l}</div><div class="tr"><div class="fi ${x.r?"r":""}" style="width:${w}%"></div></div><div class="v">${x.t}</div></div>`}).join("")}</div>`}
+
+/* ---------- 자료 ---------- */
+const MODELS=[["Logistic Regression","해석 가능한 기준선","class_weight","0.7571","0.2426","0.383"],["LightGBM","성능 중심 부스팅","class_weight","0.7659","0.2594","0.401"],["XGBoost","성능 중심, SHAP 분석 대상","scale_pos_weight","0.7650","0.2575","0.398"],["Random Forest","배깅 계열 비교","balanced_subsample","0.7470","0.2279","0.367"]];
+const MISS_CAT=[
+["NAME_TYPE_SUITE","신청 당시 동행인 (Unaccompanied / Family / Spouse, partner / Children / Group of people / Other_A / Other_B)","1,292 (0.42%)",'"Unknown" 범주로 대치',"동행인 기록이 없는 경우를 별도 범주로 구분"],
+["OCCUPATION_TYPE","직업 유형 (Laborers / Sales staff / Core staff / Managers / Drivers / Accountants 등 18개)","96,391 (31.35%)",'"Unknown" 범주로 대치','결측 고객의 57%가 연금 수급자라 “직업 없음”이라는 정보를 담고 있어 삭제하지 않음'],
+["FONDKAPREMONT_MODE","건물 보수·유지관리 유형 (reg oper account / reg oper spec account / org spec account / not specified)","210,295 (68.39%)",'"Unknown" 범주로 대치','결측률이 높아도 삭제하지 않고 “알 수 없음”으로 구분'],
+["HOUSETYPE_MODE","주택 유형 (block of flats / specific housing / terraced house)","154,297 (50.18%)",'"Unknown" 범주로 대치',"〃"],
+["WALLSMATERIAL_MODE","주 벽체 재료 (Panel / Stone, brick / Block / Wooden / Mixed / Monolithic / Others)","156,341 (50.84%)",'"Unknown" 범주로 대치',"〃"],
+["EMERGENCYSTATE_MODE","비상 상태 여부 (No / Yes)","145,755 (47.40%)",'"Unknown" 범주로 대치',"〃"]];
+const IND="중앙값 대치 + 결측 지시변수";
+const MISS_NUM=[
+["OWN_CAR_AGE","보유 자동차 연식(년)","202,929 (65.99%)","차 없음은 -1로 대체, 차가 있는데 비어 있는 5건은 중앙값","차가 없어 비어 있는 구조적 결측. 값이 없다는 사실을 별도 값으로 남김"],
+["EXT_SOURCE_1","외부 기관 정규화 신용평가 점수 1","173,378 (56.38%)",IND,"가장 중요한 변수라 삭제하지 않고, 결측 여부도 정보로 보존"],
+["EXT_SOURCE_2","외부 기관 정규화 신용평가 점수 2","660 (0.21%)",IND,"〃"],
+["EXT_SOURCE_3","외부 기관 정규화 신용평가 점수 3","60,965 (19.83%)",IND,"〃"],
+["APARTMENTS_AVG","아파트 평균 면적","156,061 (50.75%)",IND,"결측률이 높아도 삭제하지 않고 지시변수로 보존"],
+["BASEMENTAREA_AVG","건물 지하 공간 평균 면적","179,943 (58.52%)",IND,"〃"],
+["YEARS_BEGINEXPLUATATION_AVG","건물 평균 사용 시작 연도 지표","150,007 (48.78%)",IND,"〃"],
+["YEARS_BUILD_AVG","건물 평균 건축 연도 지표","204,488 (66.50%)",IND,"〃"],
+["COMMONAREA_AVG","건물 공용 공간 평균 면적","214,865 (69.87%)",IND,"〃"],
+["ELEVATORS_AVG","건물 평균 엘리베이터 수","163,891 (53.30%)",IND,"〃"],
+["ENTRANCES_AVG","건물 평균 출입구 수","154,828 (50.35%)",IND,"〃"],
+["FLOORSMAX_AVG","건물 최고층 수의 평균","153,020 (49.76%)",IND,"〃"],
+["FLOORSMIN_AVG","건물 최저층 수의 평균","208,642 (67.85%)",IND,"〃"],
+["LANDAREA_AVG","건물 대지 면적 평균","182,590 (59.38%)",IND,"〃"],
+["LIVINGAPARTMENTS_AVG","주거용 아파트 면적 평균","210,199 (68.35%)",IND,"〃"],
+["LIVINGAREA_AVG","건물 거주 공간 평균 면적","154,350 (50.19%)",IND,"〃"],
+["NONLIVINGAPARTMENTS_AVG","비주거용 아파트 면적 평균","213,514 (69.43%)",IND,"〃"],
+["NONLIVINGAREA_AVG","비주거 공간 평균 면적","169,682 (55.18%)",IND,"〃"],
+["TOTALAREA_MODE","건물 전체 면적","148,431 (48.27%)",IND,"MODE에만 있는 변수라 유지"],
+["AMT_REQ_CREDIT_BUREAU_HOUR","신청 전 1시간 동안의 신용조회 횟수","41,519 (13.50%)",IND+", arcsinh 변환","6개가 같은 고객에서 함께 비어 있음. 건수 변수는 치우쳐서 변환"],
+["AMT_REQ_CREDIT_BUREAU_DAY","신청 전 1일 동안의 신용조회 횟수 (직전 1시간 제외)","41,519 (13.50%)",IND+", arcsinh 변환","〃"],
+["AMT_REQ_CREDIT_BUREAU_WEEK","신청 전 1주일 동안의 신용조회 횟수 (직전 1일 제외)","41,519 (13.50%)",IND+", arcsinh 변환","〃"],
+["AMT_REQ_CREDIT_BUREAU_MON","신청 전 1개월 동안의 신용조회 횟수 (직전 1주일 제외)","41,519 (13.50%)",IND+", arcsinh 변환","〃"],
+["AMT_REQ_CREDIT_BUREAU_QRT","신청 전 3개월 동안의 신용조회 횟수 (직전 1개월 제외)","41,519 (13.50%)",IND+", arcsinh 변환","〃"],
+["AMT_REQ_CREDIT_BUREAU_YEAR","신청 전 1년 동안의 신용조회 횟수 (직전 3개월 제외)","41,519 (13.50%)",IND+", arcsinh 변환","〃"],
+["CNT_FAM_MEMBERS","가족 구성원 수","2",IND,"극소수라 삭제하지 않고 대치"],
+["AMT_ANNUITY","대출 정기 상환액","12",IND+", arcsinh 변환","극소수"],
+["AMT_GOODS_PRICE","대출 대상 상품 가격","278 (0.09%)","비율 변수(CREDIT_GOODS_RATIO)를 만든 뒤 삭제, 비율 변수의 결측은 중앙값","AMT_CREDIT과 상관 0.987로 중복. 비율 정보는 파생변수로 보존"],
+["DAYS_LAST_PHONE_CHANGE","마지막 전화번호 변경 후 경과 일수","1",IND,"극소수"],
+["OBS_30_CNT_SOCIAL_CIRCLE","주변 사람 중 30일 이상 연체 관측 건수","1,021 (0.33%)","0으로 처리","주변 연체 기록이 없는 것으로 간주"],
+["DEF_30_CNT_SOCIAL_CIRCLE","주변 사람 중 30일 이상 연체 건수","1,021 (0.33%)","0으로 처리","〃"],
+["DEF_60_CNT_SOCIAL_CIRCLE","주변 사람 중 60일 이상 연체 건수","1,021 (0.33%)","0으로 처리","〃"],
+["OBS_60_CNT_SOCIAL_CIRCLE","주변 사람 중 60일 이상 연체 관측 건수","1,021 (0.33%)","삭제","OBS_30과 상관 0.9985로 중복"]];
+const DROPS=[["AMT_GOODS_PRICE","AMT_CREDIT","0.987"],["OBS_60_CNT_SOCIAL_CIRCLE","OBS_30_CNT_SOCIAL_CIRCLE","0.9985"],["REGION_RATING_CLIENT_W_CITY","REGION_RATING_CLIENT","0.951"],["DAYS_EMPLOYED","EMPLOYED_YEARS","-1.000"],["DAYS_BIRTH","AGE_YEARS","-1.000"],["DAYS_EMPLOYED_ANOM","FLAG_EMP_PHONE","-0.9999"],["BUREAU_CREDIT_MEAN","BUREAU_AVG_CREDIT","1.000"],["BUREAU_OVERDUE_MAX","BUREAU_OVERDUE_SUM","0.961"],["HAS_HOUSING_INFO","HOUSING_NA_CNT","-0.916"],["EMPLOYED_AGE_RATIO","EMPLOYED_YEARS","0.955"]];
+
+const unditto=rows=>{const prev=[];return rows.map(r=>r.map((c,i)=>{if(c==='〃'&&prev[i])return prev[i];prev[i]=c;return c}))};
+/* ---------- 재사용 화면 조각 ---------- */
+const V={};
+V.imb=()=>bars([{l:"정상 282,686명",v:91.93,t:"91.93%"},{l:"부도 24,825명",v:8.07,t:"8.07%",r:1}],{max:100});
+V.flow=()=>`<div class="flow">
+ <div class="fs"><div class="n">131</div><div class="c">병합 후 변수<br>신청 122 + bureau 9</div></div>
+ <div class="fs"><div class="n">103</div><div class="c">MEDI·MODE 중복 삭제</div><div class="d">−28</div></div>
+ <div class="fs"><div class="n">106</div><div class="c">결측 플래그 추가</div><div class="d">+3</div></div>
+ <div class="fs"><div class="n">116</div><div class="c">파생변수 추가</div><div class="d">+10</div></div>
+ <div class="fs"><div class="n">106</div><div class="c">고상관 중복 제거</div><div class="d">−10</div></div>
+ <div class="fs"><div class="n">104</div><div class="c">모델 입력<br>수치형 88 + 범주형 16</div><div class="d">−2 (TARGET, ID)</div></div>
+ <div class="fs f"><div class="n">259</div><div class="c">파이프라인 후 열<br>원-핫 + 결측 지시변수</div></div></div>`;
+V.models=()=>table(["모델","선택 이유","불균형 처리","ROC-AUC","PR-AUC","KS"],MODELS.map((r,i)=>({c:r,hl:i==1||i==2})),{num:[3,4,5]});
+V.aucBars=()=>bars(MODELS.map((m,i)=>({l:m[0],v:+m[3],t:m[3],r:0})),{min:.5,max:.8})+`<p class="note" style="margin-top:8px">막대는 AUC 0.5(무작위)를 시작점으로 그렸다.</p>`;
+V.shapTop=()=>bars([{l:"EXT_SOURCE_2",v:.356,t:"0.356"},{l:"EXT_SOURCE_3",v:.331,t:"0.331"},{l:"EXT_SOURCE_1",v:.139,t:"0.139"},{l:"CREDIT_GOODS_RATIO",v:.139,t:"0.139"}],{max:.4})+`<p class="note" style="margin-top:8px">평균 |SHAP|, 열 단위. CREDIT_GOODS_RATIO는 직접 만든 변수다.</p>`;
+V.stab=()=>table(["분석 단위","반복 방식","Spearman","Top 20 Jaccard","상위 20개 CV"],[["열 기준 (259개)","표본 재추출 10회","0.9979","0.981","1.18%"],{c:["열 기준 (259개)","시드 재학습 5개","0.9500","0.933","4.83%"],hl:1},["변수 기준 (104개)","표본 재추출 10회","0.9989","0.951","1.27%"],{c:["변수 기준 (104개)","시드 재학습 5개","0.9916","0.962","2.83%"],hl:1}],{num:[2,3,4]});
+V.fair=()=>table(["지표 (XGBoost)","여성","남성"],[["실제 부도율","6.99%","10.17%"],["고위험(8~10등급) 비율","24.7%","40.2%"],["TPR (부도를 부도로)","0.598","0.757"],{c:["FPR (정상을 부도로)","0.221","0.362"],hl:1}],{num:[1,2]});
+V.abl=()=>table(["지표 (시드 3개 평균)","성별 포함","성별 제외"],[["ROC-AUC","0.7651","0.7629"],["고위험 비율 F/M","0.613","0.733"],["TPR 격차 (F−M)","−0.157","−0.087"],["FPR 격차 (F−M)","−0.142","−0.085"]],{num:[1,2]});
+V.miss=()=>{const id="m"+Math.random().toString(36).slice(2,7);
+ return `<div class="chips" role="group" aria-label="변수 유형"><button class="chip" aria-pressed="true" data-k="cat" type="button">범주형 (결측 있음 6개)</button><button class="chip" aria-pressed="false" data-k="num" type="button">수치형 (결측 있음 33개 열)</button></div>
+ <div data-v="cat">${table(["변수명","설명 (범주)","결측","처리 방법","이유"],unditto(MISS_CAT).map(r=>r.map((c,i)=>i==0?`<code>${c}</code>`:c)),{})}</div>
+ <div data-v="num" hidden>${table(["변수명","설명","결측","처리 방법","이유"],unditto(MISS_NUM).map(r=>r.map((c,i)=>i==0?`<code>${c}</code>`:c)),{})}</div>
+ <div class="note" style="margin-top:10px">${bl(["결측이 없는 변수는 처리하지 않음","범주형은 ‘Unknown’ 범주가 결측 여부를 알려 주므로 지시변수를 따로 만들지 않음","결측 지시변수는 train에서 결측이 있던 열에만 생성"])}</div>`};
+V.outlier=()=>table(["종류","확인된 내용","처리","이유"],[["오류 코드","DAYS_EMPLOYED = 365243","NaN + 플래그, 근속연수(EMPLOYED_YEARS)로 변환 후 중앙값 대치","미고용·연금 수급자를 뜻하는 코드로, 실제 값이 아님"],["극단값","금액·건수·비율 변수 22개 (AMT_INCOME_TOTAL 최댓값 1.17억 등)","arcsinh 변환 (삭제·단순 자르기 안 함)","극단값 구간이 부도와 관련 있음. 크기만 줄이면 ‘매우 큼’이라는 정보는 보존"],["극소수 범주","CODE_GENDER “XNA” 4건 등","원-핫에서 희귀 범주로 묶음","건수가 너무 적어 개별 범주로 두면 불안정"],["구조적 값","ORGANIZATION_TYPE “XNA” 약 18%","하나의 범주로 유지","오류가 아니라 미고용·연금 수급자를 뜻함"],["음수 부채","BUREAU_DEBT_SUM 음수 1,296건","유지","과납 등 실제 값일 수 있음. arcsinh는 음수도 처리 가능"]])+`<div class="note" style="margin-top:10px">${bl(["BUREAU_OVERDUE_SUM 상위 0.1%의 부도율 40.9% (나머지 8.0%)","극단값 자체가 정보라 삭제하지 않음"])}</div>`;
+V.drops=()=>{const h=DROPS.slice(0,5),k=DROPS.slice(5);const col=a=>a.map(r=>`<div class="pair"><div class="x">${r[0]}</div><div class="a">→ 유지<i>상관 ${r[2]}</i></div><div class="k">${r[1]}</div></div>`).join("");
+ return `<div class="pairs"><div>${col(h)}</div><div>${col(k)}</div></div><div class="note">${bl(["상관 0.9 이상인 중복 변수 10개 제거","제거 후 0.9 이상인 쌍은 남지 않음","파생변수 10개 중 DAYS_EMPLOYED_ANOM, EMPLOYED_AGE_RATIO 2개가 다시 제거되어 8개 유지"])}</div>`};
+V.indic=()=>`<div class="grid g2">${card("결측 지시변수란",["원래 비어 있었는지를 0/1로 적어 둔 새 열","중앙값으로 채우면 ‘비어 있었다’는 사실이 사라지므로 따로 보존","<span class='mut'>예) EXT_SOURCE_1이 빈 고객 → 값은 중앙값(0.50), 지시변수는 1</span>"],"t")}${card("한계",["수치형 전체에 일괄 적용해 결측이 1~12건뿐인 변수에도 생성됨","정보량은 거의 없고 영향은 미미하다고 판단","결측률 기준으로 제한하는 개선은 향후 과제"],"a")}</div>`;
+V.split=()=>`<div class="grid g3">${metric("246,008","train (80%)")}${metric("61,503","validation (20%)")}${metric("seed 42","층화 분할, 부도율 유지")}</div><div style="margin-top:12px">${bl(["전처리기는 train으로만 fit, valid에는 transform만 적용 (누수 방지)","부도가 8.07%뿐이라 불균형 처리 필요 → 클래스 가중치(class_weight, scale_pos_weight) 사용","SMOTE 제외: 합성 샘플이 SHAP 설명을 바꿀 수 있어 안정성 실험의 변수가 되기 때문"])}</div>`;
+V.grade=()=>metrics([["1.25% → 28.1%","XGBoost 1~10등급 실제 부도율 (전체 8.1%)"],["66.6%","8~10등급(고객의 30%)이 전체 부도의 66.6% 포착"],["0건","네 모델 모두 등급이 올라가는데 부도율이 내려가는 구간 없음"]]);
+V.ci=()=>`<div class="grid g2">${card("AUC 신뢰구간 (부트스트랩 500회)","XGBoost 0.7650 (0.7581~0.7717), 구간은 약 ±0.007.<br>LightGBM과 XGBoost는 0을 포함해 동률. XGBoost는 LR보다 +0.008, RF보다 +0.018 높고 구간이 0을 포함하지 않는다.")}${card("과적합 경향 (train − valid AUC)",table(["모델","차이"],[["LR","0.000"],["LightGBM","0.051"],["XGBoost","0.069"],["Random Forest","0.073"]],{num:[1]})+"<p class='note' style='margin-top:8px'>튜닝은 하지 않았다.</p>")}</div>`;
+V.calib=()=>`<div class="grid g2"><div>${table(["등급","원 예측 PD","보정 PD","실제 부도율"],[["1","9.8%","1.1%","1.3%"],["5","32.6%","4.5%","4.4%"],["10","77.7%","28.2%","28.1%"]],{num:[1,2,3]})}</div><div>${card("읽는 법","모델의 평균 예측 부도확률은 39~42%로, 실제 부도율 8.07%의 약 5배다. 불균형 가중치 때문이다. Isotonic 보정으로 ECE 0.31 → 0.002, Brier 0.180 → 0.067(기준값 0.074보다 낮음). 등급은 그대로이고 확률만 달라진다. 보정 전 확률을 PD로 쓰면 안 된다.")}</div></div>`;
+V.score=()=>`${metrics([["0.746 vs 0.765","스코어카드 vs XGBoost AUC"],["8.04%","스코어카드 평균 PD (실제 8.07%)"],["0건","등급 단조성 위반, 1등급 1.3% → 10등급 26.1%"]])}<p style="margin-top:12px">WoE + 로지스틱 회귀로 변수 20개, 구간표 하나로 점수 이유를 설명할 수 있다. XGBoost 등급과의 kappa는 0.89다. 구간 최적화 없이 자동 분위수 구간만 썼다.</p>`;
+V.kappa=()=>`${bl(["성능이 비슷한 모델은 같은 사람을 위험하다고 판단","모델 간 등급 일치도(kappa) <b>0.89~0.97</b>"])}`;
+V.shapIntro=()=>`<div class="grid g2"><div>${table(["요인","위험 점수에 미친 영향"],[["평균 위험 (기준)","8%"],["외부 신용점수가 낮음","+12%p"],["근속 기간이 김","−3%p"],["기타 변수 합계","+2%p"],{c:["<b>이 신청자의 예측</b>","<b>19%</b>"],hl:1}],{num:[1]})}<p class="note" style="margin-top:6px">※ 이해를 돕기 위한 가상의 예시</p></div>${card("SHAP이란",["예측에 각 변수가 얼마나 기여했는지 나누는 방법","기준값 + 변수별 SHAP 값 = 예측","전체 고객으로 평균하면 변수 중요도","이 순위가 흔들리면 설명도 신뢰하기 어려움"],"t")}</div>`;
+V.top5=()=>`<div class="grid g2">${card("상위 순위는 시드를 바꿔도 그대로",["열 단위 상위 5개: EXT_SOURCE_2, EXT_SOURCE_3, CREDIT_GOODS_RATIO, EXT_SOURCE_1, EMPLOYED_YEARS","시드 5개 모두 동일"])}${card("성별은 합쳐야 보인다",["CODE_GENDER 변수는 열 단위로 12위·16위로 쪼개져 보임","변수 단위로 합치면 5위","시드별 순위는 5~6위로 거의 고정"],"a")}</div>`;
+V.cutoff=()=>`<div class="grid g2">${card("컷오프에 따라 부도와 성별 격차가 함께 움직인다","8등급부터 거절하면 승인 70%, 승인 고객 부도율 8.07% → 3.85%. 부도의 66.6%를 걸러내지만 정상 고객도 26.8% 거절된다.")}${card("성별 격차도 함께 확대","8등급부터 거절 시 거절 비율은 여성 24.7%, 남성 40.2%. 격차는 7등급 컷오프에서 최대 16.7%p다.<br>손실이 정상 수익의 3~5배면 10등급만 거절, 10배면 8등급부터 거절이 최적이다.","a")}</div>`;
+V.mismatch=()=>`${metrics([["69%","외부 안전 + 모형 위험 고객(483명)의 판정을 가른 SHAP 차이 중 외부 점수 밖 변수의 비중"],["13.9% 대 1.8%","같은 외부 안전 구간에서 모형이 위험으로 본 고객과 안전으로 본 고객의 실제 부도율"],["68.7% 대 24.0%","위 두 집단의 남성 비율",""]])}<p style="margin-top:12px">자체 모형은 근속, 상환 부담, 기존 대출 등 외부 점수 밖의 정보로 판정을 가른다. 보완하는 정보 중에 성별도 섞여 있어 공정성 점검이 필요하다. 평균 SHAP 차이는 인과가 아니다.</p>`;
+V.twoway=()=>`${metrics([["0.717 → 0.765","외부 점수만 쓴 경우와 자체 모형(XGBoost)의 AUC"],["1.8% → 13.9%","외부 점수가 안전한 구간 안에서도 자체 모형이 낮게/높게 본 고객의 부도율"],["9.4% 대 3.6%","두 판정이 3등급 이상 어긋난 고객 중 자체가 더 위험하게(5,848명)/안전하게(5,816명) 본 고객의 부도율"]])}<p class="note" style="margin-top:10px">등급 kappa는 0.76이다.</p>`;
+V.eda=()=>`<div class="grid g2">${card("EXT_SOURCE 3개","AUC 약 0.32~0.35. 외부 신용점수가 낮을수록 부도가 많고 효과가 가장 크다.","t")}${card("DAYS_BIRTH · DAYS_EMPLOYED","AUC 약 0.58. 나이가 어리고 근속이 짧을수록 부도가 많다.","t")}</div><p class="note" style="margin-top:10px">읽는 법: AUC가 0.5보다 크면 부도 집단의 값이 더 크고, 작으면 더 작다. 0.5에서 멀수록 차이가 크다.</p>`;
+V.edaCat=()=>`<p>카이제곱 + Cramér의 V로 보았다. 표본이 커서 모든 변수가 유의하므로 효과 크기(V)로 판단한다. 직업, 조직 유형, 소득 유형, 학력 모두 V가 0.06~0.08로 0.1 미만이라 <b>개별 효과는 작다</b>. 운전사·저숙련 직군, 낮은 학력에서 부도율이 평균보다 높다.</p>`;
+V.edaMiss=()=>`${metrics([["약 70%","가장 높은 결측률 (주거 정보)"],["16개","결측률 50% 초과, 모두 유지"],["지시변수","결측 여부를 정보로 보존"]])}<p style="margin-top:12px">값을 채우면 데이터가 변형될 수 있고, 결측 여부 자체가 정보일 수 있다. 그래서 삭제하지 않았다.</p>`;
+V.impact=()=>`<div class="grid g3">${card("등급과 컷오프로 승인 기준 설정",["부도 위험을 10등급으로 구분","컷오프별 승인율·부도율을 보며 기준 설정"],"t")}${card("외부 점수와 자체 모형을 함께 사용",["두 판정을 교차한 표로 구간 구분","승인 · 거절 · 추가 심사"],"t")}${card("모형 검증과 모니터링 체계",["신뢰구간, 설명 안정성, 공정성","모형 점검 항목으로 활용"],"t")}</div>
+<div class="grid g3" style="margin-top:14px">${metric("66.6%","8등급부터 거절하면 막을 수 있는 부도 비중. 승인 고객 부도율 8.07% → 3.85%")}${metric("0.717 → 0.765","외부 점수가 놓치는 고객 보완. 외부 안전 구간에서도 13.9%가 부도인 군을 찾음")}${metric("kappa 0.89~0.97","모델이 달라도 등급이 일치. 설명이 안정적이고 성별 격차를 점검 가능")}</div>
+<div class="note" style="margin-top:10px">${bl(["기대효과는 이 데이터의 검증 결과에서 도출","운영 환경 적용 전 별도 검증 필요"])}</div>`;
+V.concl=()=>`<div class="grid g3">${card("1 · 모델이 달라도 판단은 같음",["성능이 비슷한 모델은 같은 사람을 위험으로 판단","등급 kappa 0.89~0.97"],"t")}${card("2 · 설명은 대체로 안정적",["시드 재학습이 표본 재추출보다 더 흔들림","변수 단위로 묶으면 완화 (CV 4.83% → 2.83%)"],"t")}${card("3 · 안정적이어도 공정하진 않음",["성별이 변수 단위 5위","빼면 격차 약 40% 감소, 대리 변수는 남음"],"r")}</div>
+<div class="card" style="margin-top:14px"><h3>중간보고와 달라진 점</h3><p class="mut" style="margin:0 0 12px">SMOTE 대신 클래스 가중치, 모델 5개 → 4개(LR, LightGBM, XGBoost, RF), 평가 지표 F1 중심 → AUC·PR-AUC·KS, 결측 변수는 삭제하지 않고 보존.</p><h3>한계와 향후 과제</h3><p class="mut" style="margin:0">SHAP 안정성 실험은 XGBoost 중심이며 시드는 5개다. 다른 모델 간 SHAP 비교는 향후 과제다. 하이퍼파라미터는 튜닝하지 않았고, 트리 모델은 train과 valid의 AUC 차이가 0.05~0.07이다. 공정성은 성별만 다뤘고 법적 판단은 하지 않았다. 상관이 높은 변수일수록 불안정한지는 추가 검증이 필요하다.</p></div>`;
+
+/* ================= 그래프 부품 (SVG) ================= */
+const CG="#0B7F5C",CR="#B3412E",CA="#C28A00",CGR="#8FA39A",CI="#33403B";
+const svg=(w,h,b,lab)=>`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${E(lab||"그래프")}" style="display:block;max-width:${w}px;margin:0 auto" font-family="inherit">${b}</svg>`;
+const tx=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.s||13}" fill="${o.c||"#33403B"}" ${o.w?`font-weight="${o.w}"`:""}>${t}</text>`};
+function grid(L,R,T,ih,W,max,ticks,dec,unit){let s="";for(let i=0;i<=ticks;i++){const y=T+ih-ih*i/ticks;s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e3e9e6"/>`+tx(L-6,y+4,(max*i/ticks).toFixed(dec||0)+(unit||""),{a:"end",s:12,c:"#5b6762"})}return s}
+function vbar(items,o){o=o||{};const W=o.w||720,H=o.h||300,L=46,R=14,T=26,B=o.b||52,iw=W-L-R,ih=H-T-B;const max=o.max||Math.max(...items.map(x=>x.hi||x.v))*1.12;
+ let s=grid(L,R,T,ih,W,max,o.ticks||4,o.dec,o.unit);const sl=iw/items.length,bw=Math.min(54,sl*.62);
+ items.forEach((x,i)=>{const cx=L+sl*i+sl/2,h=ih*x.v/max,y=T+ih-h;s+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${x.c||CG}"/>`;
+  let top=y;if(x.lo!=null){const yl=T+ih-ih*x.lo/max,yh=T+ih-ih*x.hi/max;top=yh;s+=`<line x1="${cx}" x2="${cx}" y1="${yl}" y2="${yh}" stroke="${CI}" stroke-width="1.5"/><line x1="${cx-5}" x2="${cx+5}" y1="${yl}" y2="${yl}" stroke="${CI}" stroke-width="1.5"/><line x1="${cx-5}" x2="${cx+5}" y1="${yh}" y2="${yh}" stroke="${CI}" stroke-width="1.5"/>`}
+  s+=tx(cx,top-6,x.t,{w:700,s:12,c:"#1c2420"})+tx(cx,H-B+18,x.l,{s:o.ls||12})});
+ if(o.ref){const y=T+ih-ih*o.ref.v/max;s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${CR}" stroke-dasharray="5 4" stroke-width="1.5"/>`+tx(L+4,y-6,o.ref.t,{a:"start",c:CR,w:700})}
+ if(o.xt)s+=tx(L+iw/2,H-6,o.xt,{s:12,c:"#5b6762"});return svg(W,H,s,o.label)}
+function legend(ser,x,y){let cx=x;return ser.map(q=>{const w=q.n.length*12.6+36;const r=`<rect x="${cx}" y="${y-10}" width="12" height="12" rx="3" fill="${q.c}"/>`+tx(cx+18,y,q.n,{a:"start",s:12});cx+=w;return r}).join("")}
+function gbar(groups,ser,o){o=o||{};const W=o.w||560,H=o.h||320,L=46,R=14,T=40,B=40,iw=W-L-R,ih=H-T-B;const max=o.max||Math.max(...ser.flatMap(q=>q.v))*1.15;
+ let s=grid(L,R,T,ih,W,max,o.ticks||4,o.dec,o.unit)+legend(ser,L,18);const sl=iw/groups.length,bw=Math.min(46,sl/(ser.length+1));
+ groups.forEach((g,i)=>{const c0=L+sl*i+sl/2;ser.forEach((q,j)=>{const x=c0+(j-(ser.length-1)/2)*(bw+6)-bw/2,h=ih*q.v[i]/max,y=T+ih-h;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${q.c}"/>`+tx(x+bw/2,y-6,q.t?q.t[i]:q.v[i],{w:700,c:"#1c2420"})});s+=tx(c0,H-B+20,g,{s:12.5})});
+ return svg(W,H,s,o.label)}
+function lines(xl,ser,o){o=o||{};const W=o.w||560,H=o.h||320,L=46,R=18,T=40,B=o.b||46,iw=W-L-R,ih=H-T-B;const max=o.max||Math.max(...ser.flatMap(q=>q.v))*1.1;
+ let s=grid(L,R,T,ih,W,max,o.ticks||4,o.dec,o.unit)+legend(ser,L,18);const sl=iw/(xl.length-1||1);
+ xl.forEach((l,i)=>{s+=tx(L+sl*i,H-B+18,l,{s:12})});
+ ser.forEach(q=>{const pts=q.v.map((v,i)=>[L+sl*i,T+ih-ih*v/max]);s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${q.c}" stroke-width="2.5" ${q.d?'stroke-dasharray="6 4"':""}/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="#fff" stroke="${q.c}" stroke-width="2"/>`).join("")});
+ if(o.xt)s+=tx(L+iw/2,H-6,o.xt,{s:12,c:"#5b6762"});return svg(W,H,s,o.label)}
+function dbar(items,o){o=o||{};if(window.innerWidth<760){const W=420,rh=58,T=40,H=T+rh*items.length+34,L=16,R=48,iw=W-L-R,mn=o.min,mx=o.max,cx=L+iw*(0.5-mn)/(mx-mn);
+ let s=legend([{n:"더 작음",c:CG},{n:"더 큼",c:CA}],L,16);
+ items.forEach((x,i)=>{const y=T+rh*i,xv=L+iw*(x.v-mn)/(mx-mn);s+=tx(L,y+14,x.l,{a:"start",s:14})+`<rect x="${Math.min(cx,xv)}" y="${y+22}" width="${Math.abs(xv-cx)}" height="22" rx="3" fill="${x.v<.5?CG:CA}"/>`+tx(x.v<.5?xv-6:xv+6,y+39,x.v.toFixed(3),{a:x.v<.5?"end":"start",w:700,c:"#1c2420",s:14})});
+ s+=`<line x1="${cx}" x2="${cx}" y1="${T+16}" y2="${T+rh*items.length}" stroke="#33403B" stroke-width="1.5"/>`+tx(cx,H-8,"AUC 0.5 (차이 없음)",{s:13,c:"#5b6762"});
+ return svg(W,H,s,o.label)}
+ const W=o.w||600,rh=40,T=36,H=T+rh*items.length+36,L=o.L||190,R=64,iw=W-L-R,mn=o.min,mx=o.max,cx=L+iw*(0.5-mn)/(mx-mn);
+ let s=legend([{n:"부도 집단의 값이 더 작음",c:CG},{n:"부도 집단의 값이 더 큼",c:CA}],L,16).replace(/x="(\d+)"/,'x="$1"');
+ items.forEach((x,i)=>{const y=T+rh*i,xv=L+iw*(x.v-mn)/(mx-mn);s+=tx(L-10,y+rh/2+4,x.l,{a:"end",s:12.5})+`<rect x="${Math.min(cx,xv)}" y="${y+7}" width="${Math.abs(xv-cx)}" height="${rh-14}" rx="3" fill="${x.v<.5?CG:CA}"/>`+tx(x.v<.5?xv-6:xv+6,y+rh/2+4,x.v.toFixed(3),{a:x.v<.5?"end":"start",w:700,c:"#1c2420"})});
+ s+=`<line x1="${cx}" x2="${cx}" y1="${T-4}" y2="${T+rh*items.length+4}" stroke="#33403B" stroke-width="1.5"/>`+tx(cx,T+rh*items.length+22,"AUC 0.5 (차이 없음)",{s:12,c:"#5b6762"});
+ return svg(W,H,s,o.label)}
+function forest(items,o){o=o||{};const W=o.w||720,rh=46,T=14,B=40,H=T+rh*items.length+B,L=170,R=30,iw=W-L-R,mn=o.min,mx=o.max;const X=v=>L+iw*(v-mn)/(mx-mn);
+ let s="";for(let v=Math.ceil(mn*100)/100;v<=mx+1e-9;v+=.01){s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${T+rh*items.length}" stroke="#e3e9e6"/>`+tx(X(v),T+rh*items.length+18,v.toFixed(2),{s:11,c:"#5b6762"})}
+ items.forEach((x,i)=>{const y=T+rh*i+rh/2;s+=tx(L-10,y+4,x.l,{a:"end",s:12.5})+`<line x1="${X(x.lo)}" x2="${X(x.hi)}" y1="${y}" y2="${y}" stroke="${CI}" stroke-width="2"/><line x1="${X(x.lo)}" x2="${X(x.lo)}" y1="${y-6}" y2="${y+6}" stroke="${CI}" stroke-width="2"/><line x1="${X(x.hi)}" x2="${X(x.hi)}" y1="${y-6}" y2="${y+6}" stroke="${CI}" stroke-width="2"/><circle cx="${X(x.v)}" cy="${y}" r="6" fill="${x.c||CG}"/>`+tx(X(x.v),y-12,x.v.toFixed(4),{w:700,s:12,c:"#1c2420"})});
+ s+=tx(L+iw/2,H-4,"ROC-AUC (점 = 추정값, 선 = 95% 신뢰구간)",{s:12,c:"#5b6762"});return svg(W,H,s,o.label)}
+function heat(rows,cols,cells,xt,yt){const mx=20;return `<div class="tw" style="max-height:none"><table style="text-align:center"><thead><tr><th>${yt}＼${xt}</th>${cols.map(c=>`<th style="text-align:center">${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr><th style="background:var(--gt)">${r}</th>${cells[i].map(c=>{const a=.1+.75*c[1]/mx;return `<td style="background:rgba(179,65,46,${a.toFixed(2)});color:${a>.5?"#fff":"#1c2420"};text-align:center"><b style="font-size:18px">${c[1].toFixed(2)}%</b><br><span style="font-size:12px">${c[0].toLocaleString()}명</span></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
+
+/* ================= 실제 수치 (노트북 출력) ================= */
+const GR=[1.25,1.95,2.80,3.25,4.44,5.98,7.28,11.28,14.36,28.13],GLO=[1.00,1.63,2.41,2.84,3.95,5.42,6.66,10.52,13.50,27.02],GHI=[1.56,2.33,3.24,3.73,4.98,6.60,7.96,12.10,15.26,29.26];
+const GN=[6151,6150,6150,6150,6151,6150,6150,6150,6150,6151],GD=[77,120,172,200,273,368,448,694,883,1730],GC=[100.00,98.45,96.03,92.57,88.54,83.04,75.63,66.61,52.63,34.84];
+const PD0=[9.79,16.55,21.77,27.03,32.61,38.73,45.67,53.86,63.68,77.70],PD1=[1.12,1.96,2.69,3.24,4.46,5.90,7.50,10.98,14.60,28.20],SC=[1.30,2.42,2.99,3.71,4.67,6.20,8.57,11.02,13.76,26.09];
+const CX=["없음","10","9","8","7","6","5","4","3","2"],CAP=[100,90,80,70,60,50,40,30,20,10],CBAD=[8.07,5.84,4.78,3.85,3.28,2.74,2.31,2.00,1.60,1.25],CCATCH=[0,34.84,52.63,66.61,75.63,83.04,88.54,92.57,96.03,98.45],CNORM=[0,7.82,17.14,26.79,36.87,47.10,57.49,68.02,78.59,89.26],CF=[0,7.56,15.72,24.73,34.30,44.31,54.76,65.74,76.95,88.49],CM=[0,14.73,28.29,40.20,51.04,61.02,70.14,78.25,85.91,92.92];
+const gradeItems=()=>GR.map((v,i)=>({l:String(i+1),v,t:v.toFixed(2)+"%",lo:GLO[i],hi:GHI[i],c:i>=7?CR:CG}));
+
+/* ================= 그래프 화면 조각 ================= */
+V.gradeChart=()=>vbar(gradeItems(),{w:760,h:320,max:34,unit:"%",ref:{v:8.07,t:"전체 평균 8.07%"},xt:"신용등급 (1 = 최저 위험 → 10 = 최고 위험), 막대 위 선은 95% 구간",label:"XGBoost 등급별 실제 부도율"});
+V.grade=()=>`${V.gradeChart()}<div class="grid g3" style="margin:14px 0">${metric("66.6%","8~10등급(고객의 30%)이 전체 부도 포착","r")}${metric("0건","네 모델 모두 단조성 위반 없음")}${metric("1.25% → 28.13%","XGBoost 1~10등급 부도율")}</div>`+table(["등급","고객 수","부도 수","부도율","이 등급부터 거절 시 걸러낸 부도"],GR.map((v,i)=>({c:[i+1,GN[i].toLocaleString(),GD[i].toLocaleString(),v.toFixed(2)+"%",GC[i].toFixed(1)+"%"],hl:i>=7})),{num:[1,2,3,4]});
+V.calib=()=>`<div class="grid g2"><div>${lines(["1","2","3","4","5","6","7","8","9","10"],[{n:"원 예측 PD",c:CR,v:PD0,d:1},{n:"보정 PD",c:CG,v:PD1},{n:"실제 부도율",c:CI,v:GR,d:1}],{max:85,unit:"%",xt:"XGBoost 등급",label:"등급별 예측 PD와 실제 부도율"})}</div><div class="grid">${card("보정 전","평균 예측 PD 39~42% (실제 8.07%의 약 5배). 불균형 가중치 때문","r")}${card("보정 후 (Isotonic)","ECE 0.31 → 0.002<br>Brier 0.180 → 0.067 (기준 0.074)","t")}${card("등급은 그대로",["확률만 달라짐","보정 전 확률을 PD로 쓰면 안 됨"])}</div></div>`;
+V.score=()=>`<div class="grid g2"><div>${lines(["1","2","3","4","5","6","7","8","9","10"],[{n:"스코어카드",c:CA,v:SC},{n:"XGBoost",c:CG,v:GR}],{max:30,unit:"%",xt:"등급",label:"스코어카드와 XGBoost의 등급별 부도율"})}</div><div class="grid">${metric("0.746 vs 0.765","AUC: 스코어카드 vs XGBoost")}${metric("8.04%","스코어카드 평균 PD (실제 8.07%)")}${metric("0건","등급 단조성 위반")}</div></div><div class="note" style="margin-top:10px">${bl(["WoE + 로지스틱, 변수 20개, 구간표로 점수 이유 설명 가능","XGBoost 등급과 kappa 0.89","구간 최적화 없이 자동 분위수 구간만 사용"])}</div>`;
+V.cutoff=()=>`<div><p class="note" style="margin:0 0 4px"><b>컷오프(거절 시작 등급)별 효과</b></p>${lines(CX,[{n:"걸러낸 부도 비율",c:CG,v:CCATCH},{n:"정상 고객 거절 비율",c:CR,v:CNORM,d:1}],{max:100,unit:"%",xt:"거절 시작 등급 (없음 = 전원 승인)",label:"컷오프별 걸러낸 부도와 정상 고객 거절 비율"})}</div>
+<div style="margin-top:14px">${table(["거절 시작 등급","승인율","승인 고객 부도율","걸러낸 부도","정상 거절"],CX.map((x,i)=>({c:[x,CAP[i]+"%",CBAD[i].toFixed(2)+"%",CCATCH[i].toFixed(1)+"%",CNORM[i].toFixed(1)+"%"],hl:x=="8"})),{num:[1,2,3,4]})}</div>
+<div class="note" style="margin-top:10px">${bl(["8등급부터 거절: 승인 70%, 부도의 66.6% 차단, 정상 고객도 26.8% 거절","손실이 정상 수익의 3~5배면 10등급만, 10배면 8등급부터 거절이 최적 (상대 비교용 가정)"])}</div>`;
+V.twoway=()=>`<div class="grid g2"><div><p class="note" style="margin:0 0 6px"><b>외부 점수 × 자체 모형 구간별 실제 부도율</b> (칸 = 부도율, 명수)</p>${heat(["외부 안전(1~3)","외부 중간(4~7)","외부 위험(8~10)"],["모형 안전(1~3)","모형 중간(4~7)","모형 위험(8~10)"],[[[12406,1.81],[5552,4.66],[483,13.87]],[[5725,2.31],[14386,5.05],[4477,13.02]],[[316,3.80],[4641,6.51],[13484,19.70]]],"자체 모형","외부 점수")}</div><div class="grid">${metric("0.717 → 0.765","외부 점수만 vs 자체 모형 AUC")}${metric("1.8% → 13.9%","외부 안전 구간 안에서도 모형이 위험으로 본 고객의 부도율")}${metric("9.4% vs 3.6%","3등급 이상 어긋난 고객: 자체가 더 위험(5,848명) / 더 안전(5,816명)")}</div></div><div class="note" style="margin-top:10px">${bl(["두 판정의 등급 kappa 0.76"])}</div>`;
+V.mismatch=()=>`<div class="grid g2"><div>${gbar(["실제 부도율(%)","남성 비율(%)"],[{n:"외부 안전 + 모형 위험 (483명)",c:CR,v:[13.87,68.7],t:["13.9%","68.7%"]},{n:"외부 안전 + 모형 안전 (12,406명)",c:CG,v:[1.81,24.0],t:["1.8%","24.0%"]}],{max:80,unit:"%",label:"외부 안전 구간에서 모형 판정에 따른 부도율과 남성 비율"})}</div><div class="grid">${metric("69%","두 집단의 SHAP 차이 중 외부 점수 밖 변수의 비중")}${card("해석",["근속, 상환 부담, 기존 대출 등 외부 점수 밖 정보로 판정이 갈림","성별도 섞여 있어 공정성 점검 필요","평균 SHAP 차이는 인과가 아님"],"a")}</div></div>`;
+V.fairChart=()=>gbar(["실제 부도율","고위험(8~10등급) 비율","TPR","FPR"],[{n:"여성",c:CG,v:[6.99,24.73,59.77,22.10],t:["7.0%","24.7%","59.8%","22.1%"]},{n:"남성",c:CA,v:[10.17,40.20,75.72,36.18],t:["10.2%","40.2%","75.7%","36.2%"]}],{max:90,unit:"%",label:"성별 부도율과 고위험 판정 지표"});
+V.ablChart=()=>gbar(["TPR 격차 (%p)","FPR 격차 (%p)"],[{n:"성별 포함",c:CR,v:[15.7,14.2],t:["15.7","14.2"]},{n:"성별 제외",c:CG,v:[8.7,8.5],t:["8.7","8.5"]}],{max:20,label:"성별 제외 전후의 성별 격차 크기 (시드 3개 평균, 절댓값)"});
+V.stabChart=()=>gbar(["열 기준 (259개)","변수 기준 (104개)"],[{n:"표본 재추출 10회",c:CG,v:[1.18,1.27],t:["1.18%","1.27%"]},{n:"시드 재학습 5개",c:CR,v:[4.83,2.83],t:["4.83%","2.83%"]}],{max:6,unit:"%",label:"상위 20개 변수 중요도의 변동계수(CV)"});
+V.shapTop=()=>bars([{l:"EXT_SOURCE_2",v:.3557,t:"0.356"},{l:"EXT_SOURCE_3",v:.3308,t:"0.331"},{l:"CREDIT_GOODS_RATIO ★",v:.1391,t:"0.139"},{l:"EXT_SOURCE_1",v:.1388,t:"0.139"},{l:"EMPLOYED_YEARS ★",v:.1170,t:"0.117"},{l:"BUREAU_DEBT_CREDIT_RATIO ★",v:.0982,t:"0.098"},{l:"AMT_ANNUITY",v:.0936,t:"0.094"},{l:"AMT_CREDIT",v:.0786,t:"0.079"},{l:"AGE_YEARS ★",v:.0763,t:"0.076"},{l:"EDUCATION_Higher education",v:.0695,t:"0.070"}],{max:.4})+`<p class="note" style="margin-top:8px">평균 |SHAP|, 열 단위 Top 10. ★ = 직접 만든 변수.</p>`;
+V.aucBars=()=>forest([{l:"Logistic Regression",v:.7571,lo:.7505,hi:.7642},{l:"LightGBM",v:.7659,lo:.7590,hi:.7727},{l:"XGBoost",v:.7650,lo:.7581,hi:.7717},{l:"Random Forest",v:.7470,lo:.7404,hi:.7548,c:CGR}],{min:.73,max:.78,label:"모델별 AUC와 95% 신뢰구간"});
+V.eda=()=>`<div class="grid" style="grid-template-columns:1.6fr 1fr"><div>${dbar([{l:"외부 신용점수 3 (EXT_SOURCE_3)",v:.3206},{l:"외부 신용점수 1 (EXT_SOURCE_1)",v:.3343},{l:"외부 신용점수 2 (EXT_SOURCE_2)",v:.3439},{l:"나이 (DAYS_BIRTH)",v:.5830},{l:"근속일수 (DAYS_EMPLOYED)",v:.5824}],{w:680,L:240,min:.25,max:.65,label:"변수별 부도 구분력 AUC"})}</div><div class="grid">${card("EXT_SOURCE 3개","외부 신용점수가 낮을수록 부도 ↑, 효과 가장 큼","t")}${card("나이 · 근속","어리고 짧을수록 부도 ↑","t")}<p class="note" style="margin:0">※ AUC가 0.5에서 멀수록 두 집단의 차이가 큼</p></div></div>`;
+V.edaCat=()=>`<div class="grid g2"><div>${vbar([{l:"대학원*",v:1.83,t:"1.83%"},{l:"대졸",v:5.36,t:"5.36%"},{l:"대학 중퇴",v:8.48,t:"8.48%"},{l:"고졸",v:8.94,t:"8.94%"},{l:"중졸 이하",v:10.93,t:"10.93%",c:CR}],{w:560,h:320,max:14,unit:"%",ref:{v:8.07,t:"전체 8.07%"},ls:11.5,label:"학력별 부도율"})}<p class="note">* 164명으로 표본이 매우 작음</p></div><div class="grid">${card("개별 효과는 작다","직업·조직·소득 유형·학력의 Cramér의 V가 모두 0.06~0.08 (0.1 미만)")}${card("그래도 차이는 있다","낮은 학력, 운전사·저숙련 직군의 부도율이 평균보다 높음","a")}</div></div>`;
+V.edaMiss=()=>`<div class="grid g2"><div>${bars([{l:"COMMONAREA_AVG",v:69.87,t:"69.87%"},{l:"NONLIVINGAPARTMENTS_AVG",v:69.43,t:"69.43%"},{l:"FONDKAPREMONT_MODE",v:68.39,t:"68.39%"},{l:"OWN_CAR_AGE",v:65.99,t:"65.99%"},{l:"EXT_SOURCE_1",v:56.38,t:"56.38%"},{l:"OCCUPATION_TYPE",v:31.35,t:"31.35%"},{l:"EXT_SOURCE_3",v:19.83,t:"19.83%"},{l:"AMT_REQ_CREDIT_BUREAU_*",v:13.50,t:"13.50%"}],{max:100})}<p class="note" style="margin-top:8px">결측률 상위 변수 일부</p></div><div class="grid">${metric("16개","결측률 50% 초과, 모두 유지")}${card("삭제하지 않은 이유",["값을 채우면 데이터가 변형될 수 있음","결측 여부 자체가 정보일 수 있음"])}</div></div>`;
+
+V.ci=()=>table(["모델","ROC-AUC","95% 신뢰구간","train−valid 차이"],[["Logistic Regression","0.7571","0.7505~0.7642","0.000"],["LightGBM","0.7659","0.7590~0.7727","0.051"],["XGBoost","0.7650","0.7581~0.7717","0.069"],["Random Forest","0.7470","0.7404~0.7548","0.073"]],{num:[1,2,3]})+`<div class="note" style="margin-top:8px">${bl(["LightGBM·XGBoost 차이(0.0009)는 구간이 0을 포함해 동률","XGBoost는 LR보다 +0.008, RF보다 +0.018 높고 구간이 0을 미포함","트리 모델은 train이 더 높은 과적합 경향"])}</div>
+<div class="grid g2" style="margin-top:14px">${card("판단 기준은 검증 성능",["과적합 경향이 있어도 검증 AUC는 LightGBM 0.766, XGBoost 0.765","과적합이 없는 LR(0.757)보다 높음","XGBoost는 신뢰구간 차이가 0을 미포함"],"t")}${card("튜닝하지 않은 이유",["튜닝 = 트리 깊이·학습률 같은 모델 설정값을 찾아 조정하는 작업","연구 질문: 모델이 달라도 설명이 안정적인가","모델마다 튜닝 수준이 다르면 비교가 흐려져 같은 조건 유지","<b>SMOTE</b> = 부도 고객과 비슷한 가상 고객을 합성해 늘리는 불균형 처리. 쓰지 않고 부도 고객에 더 큰 가중치를 주는 클래스 가중치를 사용 (합성 샘플이 SHAP 설명을 바꿀 수 있어 안정성 실험의 변수가 되기 때문)"],"t")}</div>`;
+V.concl=()=>`<div class="grid g3">${card("1 · 모델이 달라도 판단은 같음",["성능이 비슷한 모델은 같은 사람을 위험으로 판단","등급 kappa 0.89~0.97"],"t")}${card("2 · 설명은 대체로 안정적",["시드 재학습이 표본 재추출보다 더 흔들림","변수 단위로 묶으면 완화 (CV 4.83% → 2.83%)"],"t")}${card("3 · 안정적이어도 공정하진 않음",["성별이 변수 단위 5위","빼면 격차 약 40% 감소, 대리 변수는 남음"],"r")}</div>
+<div class="grid g2" style="margin-top:16px"><div><p class="note" style="margin:0 0 6px"><b>중간보고와 달라진 점</b></p>${table(["항목","중간보고","최종"],[["불균형 처리","SMOTE","클래스 가중치"],["모델","3개 (LR, XGBoost, LightGBM)","4개 (Random Forest 추가)"],["평가 지표","F1 중심","AUC · PR-AUC · KS"],["결측 변수","결측률 50% 이상 41개 삭제","삭제하지 않고 보존"]])}</div><div><p class="note" style="margin:0 0 6px"><b>한계와 향후 과제</b></p>${table(["한계","내용"],[["SHAP 실험 범위","XGBoost 중심, 시드 5개. 모델 간 SHAP 비교는 향후 과제"],["튜닝","하지 않음. 트리 모델 train−valid 0.05~0.07"],["공정성","성별만 다룸. 법적 판단은 하지 않음"],["변수 불안정성","상관 높은 변수일수록 불안정한지 추가 검증 필요"]])}</div></div>`;
+
+/* ---------- 수익 구조 × 전략 케이스 ---------- */
+const CASES=[
+ {n:"① 보수형",m:10,L:80,w:[1,1,1,1,1,1,1,0,0,0],st:"손실 회피",why:["순마진은 낮고 손실률은 높다고 가정","기대손익이 확실히 남는 등급만 승인"]},
+ {n:"② 균형형",m:20,L:60,w:[1,1,1,1,1,1,1,1,1,0],st:"기대손익이 0 이상이면 허용",why:["9등급은 기대손익이 낮아 한도 축소·조건 부여 후보"]},
+ {n:"③ 성장형",m:30,L:60,w:[1,1,1,1,1,1,1,1,1,1],st:"시장 확대, 모든 등급 허용",why:["마진이 높으면 10등급도 기대손익 플러스","마진 가정이 컷오프를 밀어 올림"]},
+ {n:"④ 데이터 확보형",m:20,L:60,w:[1,1,1,1,1,1,1,1,1,.2],st:"손실 등급을 일부만 시험 승인",why:["기대손익이 마이너스인 10등급을 20%만 승인해 부도 표본 확보","그 비용 = 균형형과의 기대손익 차이"]},
+ {n:"⑤ 방향 불일치형",m:20,L:60,w:[1,1,1,1,1,1,0,0,0,0],st:"수익이 나도 우량 고객 중심",why:["수익이 나는 7~9등급을 방침 때문에 포기","포기한 수익 = 전략의 기회비용"]}];
+const cprof=(p,m,L)=>((100-p)*m-p*L)/100;
+const cres=(c,P)=>{const tot=c.w.reduce((a,b)=>a+b,0);return{appr:tot*10,dr:P.reduce((a,p,i)=>a+p*c.w[i],0)/tot,pf:P.reduce((a,p,i)=>a+cprof(p,c.m,c.L)*c.w[i],0)/10}};
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+const gbox=(i,w,m,L)=>{const pf=cprof(GR[i],m,L);const k=w>=1?"ok":w>0?"te":"no";const lab=w>=1?"허용":w>0?"시험 "+Math.round(w*100)+"%":"거절";return `<div class="gbox ${k}"><small>${i+1}등급</small><b>${f1(GR[i])}%</b><span>${lab}</span><em>${pf>=0?"+":""}${f1(pf)}%</em></div>`};
+V.cases=()=>{
+ const base=cres(CASES[1],GR).pf;
+ const panels=CASES.map((c,i)=>{const r=cres(c,GR),lo=cres(c,GHI).pf,hi=cres(c,GLO).pf;const d=r.pf-base;
+  return `<div data-v="c${i}" ${i?"hidden":""}>
+   <p class="note" style="margin:0 0 10px"><b>순마진 ${c.m}% · 손실률 ${c.L}%</b> · 전략: ${c.st}</p>
+   <div class="gstrip">${GR.map((_,g)=>gbox(g,c.w[g],c.m,c.L)).join("")}</div>
+   <p class="note" style="margin:6px 0 12px">※ 칸 위 숫자 = 등급별 실제 부도율, 아래 숫자 = 이 가정에서의 기대손익 (대출금액 대비)</p>
+   ${metrics([[r.appr+"%","승인율"],[f1(r.dr)+"%","승인 고객 부도율"],[(r.pf>=0?"+":"")+f1(r.pf)+"%","신청자 전체 대비 기대손익 ("+f1(lo)+"~"+f1(hi)+")"]],"g3")}
+   ${call(c.why.concat(i==1?[]:[`균형형 대비 기대손익 ${d>=0?"+":""}${(Math.round(d*100)/100).toFixed(2)}%p`]))}
+  </div>`}).join("");
+ const rows=[10,20,30,40].map(m=>[m+"%"].concat([40,60,80].map(L=>{const be=m/(m+L)*100;let k=0;GR.forEach((p,i)=>{if(p<be)k=i+1});return k+"등급"})));
+ const _ex=`<div class="card t" style="margin-bottom:14px"><h3>컷오프란?</h3>${bl(["신청자를 위험 순서대로 1~10등급으로 나눈 뒤, 몇 등급까지 승인할지 정하는 경계선","컷오프를 높게 잡으면 승인이 늘고 수익 기회도 커지지만, 승인 고객의 부도율도 함께 오름","낮게 잡으면 부도는 줄지만 거절이 늘어 놓치는 수익이 생김","이 화면: 마진·손실률 가정에 따라 최적 컷오프가 어디인지 비교"])}
+ <div style="display:flex;gap:4px;margin-top:10px;align-items:center;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(g=>`<span style="flex:1 1 0;min-width:0;text-align:center;padding:6px 0;border-radius:6px;font-size:13px;font-weight:700;${g<=7?"background:#d6efe4;color:#0b6b4a":"background:#eceeee;color:#777"}">${g}</span>`).join("")}</div>
+ <div class="mut" style="font-size:13px;margin-top:6px">예: 컷오프 = 7등급 → 1~7등급 승인, 8~10등급 거절</div></div>`;
+ return _ex+`<div class="chips cases" role="group" aria-label="케이스 선택">${CASES.map((c,i)=>`<button class="chip cchip" type="button" aria-pressed="${i==0}" data-c="${i}">${c.n}</button>`).join("")}</div>
+ <div class="cpanels">${panels}</div>
+ <p class="note" style="margin:18px 0 6px"><b>가정을 바꾸면 허용 가능한 가장 높은 등급이 어떻게 달라지는가</b></p>
+ ${table(["순마진 \\ 손실률","40%","60%","80%"],rows,{num:[1,2,3]})}
+ <div class="note" style="margin-top:8px">${bl(["순마진·손실률은 가정","마진: 자사 과거 대출(previous_application)의 총수익(소비자 대출 중앙값 20%, 현금 대출 41%)에서 조달·운영비를 뺀 값","손실률: 근거 데이터 없음","부도율은 TARGET=1 비율이라 실제 손실보다 보수적일 수 있고, 등급별 노출액은 같다고 가정","괄호의 범위: 등급별 부도율의 95% 신뢰구간 반영"])}</div>`};
+
+/* ---- 등급 컷오프 vs 고객 단위 승인 (Colab 실행 결과) ---- */
+const PDR=[[0,1.43,1.11],[1.43,2.49,1.97],[2.49,3.12,2.64],[3.12,3.31,3.23],[3.31,5.28,4.47],[5.28,6.94,5.91],[6.94,8.31,7.53],[8.31,11.74,10.92],[11.74,18.71,14.64],[18.71,100,28.21]];
+const _cases0=V.cases;
+V.cases=()=>{
+ const MX=40,pos=v=>Math.min(v,MX)/MX*100;
+ const bes=[[11.1,"① 11.1%"],[25,"② 25%"],[33.3,"③ 33.3%"]];
+ const rows=PDR.map((r,i)=>`<div style="display:grid;grid-template-columns:56px 1fr 120px;align-items:center;gap:8px;margin:4px 0;font-size:13px"><span>${i+1}등급</span><div style="position:relative;height:16px;background:var(--bg2,#f3f1ec);border-radius:4px">
+  <div style="position:absolute;left:${pos(r[0])}%;width:${Math.max(pos(r[1])-pos(r[0]),0.8)}%;top:3px;height:10px;background:#0f6e56;border-radius:3px"></div>
+  <div style="position:absolute;left:${pos(r[2])}%;top:0;width:2px;height:16px;background:#1a1a1a"></div>
+  ${bes.map(b=>`<div style="position:absolute;left:${pos(b[0])}%;top:-2px;width:0;height:20px;border-left:2px dashed #c0392b"></div>`).join("")}
+ </div><span style="color:#666">${r[0].toFixed(1)}~${r[1]>=100?"100":r[1].toFixed(1)}%</span></div>`).join("");
+ const T=[["① 보수형 (10%, 80%)","8등급","+0.45%","+4.6%"],["② 균형형 (20%, 60%)","9등급","+0.83%","+0.41%"],["③ 성장형 (30%, 60%)","10등급","+0.67%","+1.09%"]];
+ return _cases0()+`
+ <div style="margin-top:26px;border-top:1px solid #ddd;padding-top:18px">
+ <p class="note" style="margin:0 0 6px"><b>등급 컷오프 대신 고객 단위로 승인하면 얼마나 더 나은가</b></p>
+ <div class="note" style="margin:0 0 10px">${bl(["XGBoost 보정 확률(PD)로 고객별 기대손익 계산: 대출금액 × ((1−PD)×마진 − PD×손실률) − 건당 고정비","기대손익이 0보다 큰 고객만 승인","검증 데이터 61,503명 기준"])}</div>
+ <div style="margin:8px 0 4px;font-size:12px;color:#666">초록 막대 = 등급 안의 PD 범위, 검은 선 = 등급 평균, 빨간 점선 = 시나리오별 손익분기 PD (10등급은 100%까지 이어지나 40%에서 잘라 표시)</div>
+ ${rows}
+ ${call(["손익분기 PD가 등급 안쪽에 있는 곳(① 8등급, ②·③ 10등급)은 등급 단위로 자를 수 없음","고객 단위로는 그 등급 안에서 PD가 높은 쪽만 잘라낼 수 있음"])}
+ <p class="note" style="margin:16px 0 6px"><b>최적 등급 컷오프 대비 고객 단위 승인의 기대손익 증가율</b></p>
+ ${table(["시나리오","등급 최적 컷오프","고정비 0","고정비 15,362 (대출금액 중앙값의 3%)"],T,{num:[2,3]})}
+ <div class="note" style="margin-top:8px">${bl(["실제 부도로 계산한 실현손익도 같은 크기로 증가 (고정비 0: +0.86%, +0.90%, +0.65%)","고정비를 넣으면 마진이 낮은 보수형에서 소액 대출이 거절되어 이득 4.6%로 확대","마진·손실률·고정비는 가정, 최적 컷오프를 같은 검증 데이터에서 골라 이득이 다소 낙관적일 수 있음"])}</div>
+ </div>`};
+
+/* ---- 부도율 상한 vs 기대손익 곡선 ---- */
+const _cases1=V.cases;
+V.cases=()=>{
+ const W=960,H=400,l=60,r=24,t=18,b=44,XM=9,sc=[[10,80,"① 보수형","#8a8a8a"],[20,60,"② 균형형","#0f6e56"],[30,60,"③ 성장형","#b8651b"]];
+ const pts=sc.map(s=>{let sp=0,sd=0;return GR.map((p,i)=>{sp+=cprof(p,s[0],s[1])/10;sd+=p;return{d:sd/(i+1),pf:sp,k:i+1}})});
+ const YM=Math.ceil(Math.max(...pts.flat().map(p=>p.pf))/1)*1+0.5;
+ const X=v=>l+v/XM*(W-l-r),Y=v=>t+(1-v/YM)*(H-t-b);
+ let g="";
+ for(let v=0;v<=XM;v+=1)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${H-b}" stroke="#eee"/><text x="${X(v)}" y="${H-b+16}" text-anchor="middle" font-size="13" fill="#666">${v}%</text>`;
+ for(let v=0;v<=YM;v+=5)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#666">${v}%</text>`;
+ g+=`<line x1="${X(5)}" x2="${X(5)}" y1="${t}" y2="${H-b}" stroke="#c0392b" stroke-dasharray="5 4"/><text x="${X(5)+6}" y="${H-b-8}" font-size="13" fill="#c0392b">예: 부도율 상한 5%</text>`;
+ sc.forEach((s,j)=>{const P=pts[j],best=P.reduce((a,p)=>p.pf>a.pf?p:a,P[0]);
+  g+=`<polyline fill="none" stroke="${s[3]}" stroke-width="2.5" points="${P.map(p=>X(p.d)+","+Y(p.pf)).join(" ")}"/>`;
+  g+=P.map(p=>`<circle cx="${X(p.d)}" cy="${Y(p.pf)}" r="${p===best?6:3}" fill="${p===best?s[3]:"#fff"}" stroke="${s[3]}" stroke-width="2"/>`).join("");
+  g+=`<text x="${X(best.d)+(j==2?-10:8)}" y="${Y(best.pf)+(j==0?-10:j==1?-10:16)}" text-anchor="${j==2?"end":"start"}" font-size="13" font-weight="700" fill="${s[3]}">${s[2]} 최적 ${best.k}등급</text>`});
+ g+=`<text x="${(l+W-r)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#444">승인 고객 부도율 (1등급부터 누적해 받을 때)</text><text transform="translate(14 ${(t+H-b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#444">신청자 전체 대비 기대손익</text>`;
+ const tb=sc.map((s,j)=>{const P=pts[j];const ok=P.filter(p=>p.d<=5);const q=ok[ok.length-1];return[s[2],q.k+"등급",f1(q.d)+"%",(q.pf>=0?"+":"")+f1(q.pf)+"%"]});
+ return _cases1()+`
+ <div style="margin-top:26px;border-top:1px solid #ddd;padding-top:18px">
+ <p class="note" style="margin:0 0 6px"><b>허용하는 부도율을 정하면 컷오프와 기대손익이 정해진다</b></p>
+ <div class="note" style="margin:0 0 8px">${bl(["점: 1등급부터 한 등급씩 더 받을 때의 값, 큰 점: 수익이 가장 큰 지점","큰 점의 오른쪽은 부도율만 올라가고 수익은 늘지 않음"])}</div>
+ <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="승인 고객 부도율과 기대손익의 관계">${g}</svg>
+ ${call(["수익 최대 지점으로 갈수록 부도율 상승 (균형형 5.8%, 성장형 8.1%)","부도율 상한을 정하면 곡선에서 받을 수 있는 등급이 바로 결정"])}
+ <p class="note" style="margin:14px 0 6px"><b>예: 부도율 상한을 5%로 둘 때</b></p>
+ ${table(["시나리오","받을 수 있는 최대 등급","승인 고객 부도율","기대손익"],tb,{num:[2,3]})}
+ </div>`};
+
+/* ---- 모델 입력 변수 104개 ---- */
+V.vars=()=>`<div class="vtab"><div class="note" style="margin:0 0 8px">${bl(["모델 입력 변수 104개 전체 (수치형 88 + 범주형 16)","★ = 직접 만든 변수 10개 (만든 방법은 03 전처리 참고)","괄호 안 영문 = 원본 변수명"])}</div>${table(["구분","개수","변수"],[["대출 신청·상환 부담", "9", "<span class=\"vi\">계약 유형 (NAME_CONTRACT_TYPE)</span><span class=\"vi\">연 소득 (AMT_INCOME_TOTAL)</span><span class=\"vi\">대출금액 (AMT_CREDIT)</span><span class=\"vi\">월 상환액 (AMT_ANNUITY)</span><span class=\"vi\">소득 대비 대출금액 비율<b class=\"sf\">★</b> (CREDIT_INCOME_RATIO)</span><span class=\"vi\">소득 대비 월 상환액 비율<b class=\"sf\">★</b> (ANNUITY_INCOME_RATIO)</span><span class=\"vi\">상품가격 대비 대출금액 비율<b class=\"sf\">★</b> (CREDIT_GOODS_RATIO)</span><span class=\"vi\">신청 요일 (WEEKDAY_APPR_PROCESS_START)</span><span class=\"vi\">신청 시각 (HOUR_APPR_PROCESS_START)</span>"], ["인적 사항", "7", "<span class=\"vi\">성별 (CODE_GENDER)</span><span class=\"vi\">나이<b class=\"sf\">★</b> (AGE_YEARS)</span><span class=\"vi\">자녀 수 (CNT_CHILDREN)</span><span class=\"vi\">가족 수 (CNT_FAM_MEMBERS)</span><span class=\"vi\">혼인 상태 (NAME_FAMILY_STATUS)</span><span class=\"vi\">학력 (NAME_EDUCATION_TYPE)</span><span class=\"vi\">동행인 유형 (NAME_TYPE_SUITE)</span>"], ["직업·소득", "4", "<span class=\"vi\">소득 유형 (NAME_INCOME_TYPE)</span><span class=\"vi\">직업 유형 (OCCUPATION_TYPE)</span><span class=\"vi\">근무 조직 유형 (ORGANIZATION_TYPE)</span><span class=\"vi\">근속연수<b class=\"sf\">★</b> (EMPLOYED_YEARS)</span>"], ["자산·주거 형태", "4", "<span class=\"vi\">자동차 보유 (FLAG_OWN_CAR)</span><span class=\"vi\">자동차 연식 (OWN_CAR_AGE)</span><span class=\"vi\">부동산 보유 (FLAG_OWN_REALTY)</span><span class=\"vi\">주거 형태 (NAME_HOUSING_TYPE)</span>"], ["연락처·신원 이력", "9", "<span class=\"vi\">등록 경과일 (DAYS_REGISTRATION)</span><span class=\"vi\">신분증 발급 경과일 (DAYS_ID_PUBLISH)</span><span class=\"vi\">마지막 전화번호 변경일 (DAYS_LAST_PHONE_CHANGE)</span><span class=\"vi\">휴대폰 보유 (FLAG_MOBIL)</span><span class=\"vi\">직장 전화 보유 (FLAG_EMP_PHONE)</span><span class=\"vi\">업무용 전화 보유 (FLAG_WORK_PHONE)</span><span class=\"vi\">휴대폰 연결 가능 (FLAG_CONT_MOBILE)</span><span class=\"vi\">집 전화 보유 (FLAG_PHONE)</span><span class=\"vi\">이메일 제공 (FLAG_EMAIL)</span>"], ["거주·근무 지역", "8", "<span class=\"vi\">지역 인구 비율 (REGION_POPULATION_RELATIVE)</span><span class=\"vi\">지역 등급 (REGION_RATING_CLIENT)</span><span class=\"vi\">등록 지역과 거주 지역 불일치 (REG_REGION_NOT_LIVE_REGION)</span><span class=\"vi\">등록 지역과 근무 지역 불일치 (REG_REGION_NOT_WORK_REGION)</span><span class=\"vi\">거주 지역과 근무 지역 불일치 (LIVE_REGION_NOT_WORK_REGION)</span><span class=\"vi\">등록 도시와 거주 도시 불일치 (REG_CITY_NOT_LIVE_CITY)</span><span class=\"vi\">등록 도시와 근무 도시 불일치 (REG_CITY_NOT_WORK_CITY)</span><span class=\"vi\">거주 도시와 근무 도시 불일치 (LIVE_CITY_NOT_WORK_CITY)</span>"], ["외부 신용점수", "3", "<span class=\"vi\">외부 신용점수 1 (EXT_SOURCE_1)</span><span class=\"vi\">외부 신용점수 2 (EXT_SOURCE_2)</span><span class=\"vi\">외부 신용점수 3 (EXT_SOURCE_3)</span>"], ["거주 건물 정보", "20", "<span class=\"vi\">아파트 수 평균 (APARTMENTS_AVG)</span><span class=\"vi\">지하 면적 평균 (BASEMENTAREA_AVG)</span><span class=\"vi\">건물 사용 연수 평균 (YEARS_BEGINEXPLUATATION_AVG)</span><span class=\"vi\">건축 연수 평균 (YEARS_BUILD_AVG)</span><span class=\"vi\">공용 면적 평균 (COMMONAREA_AVG)</span><span class=\"vi\">엘리베이터 수 평균 (ELEVATORS_AVG)</span><span class=\"vi\">출입구 수 평균 (ENTRANCES_AVG)</span><span class=\"vi\">최고 층수 평균 (FLOORSMAX_AVG)</span><span class=\"vi\">최저 층수 평균 (FLOORSMIN_AVG)</span><span class=\"vi\">토지 면적 평균 (LANDAREA_AVG)</span><span class=\"vi\">거주 아파트 수 평균 (LIVINGAPARTMENTS_AVG)</span><span class=\"vi\">거주 면적 평균 (LIVINGAREA_AVG)</span><span class=\"vi\">비거주 아파트 수 평균 (NONLIVINGAPARTMENTS_AVG)</span><span class=\"vi\">비거주 면적 평균 (NONLIVINGAREA_AVG)</span><span class=\"vi\">총 면적 최빈 (TOTALAREA_MODE)</span><span class=\"vi\">건물 보수 유형 (FONDKAPREMONT_MODE)</span><span class=\"vi\">주택 유형 (HOUSETYPE_MODE)</span><span class=\"vi\">벽체 재료 (WALLSMATERIAL_MODE)</span><span class=\"vi\">비상 상태 여부 (EMERGENCYSTATE_MODE)</span><span class=\"vi\">주거정보 결측 개수<b class=\"sf\">★</b> (HOUSING_NA_CNT)</span>"], ["주변인 (사회 관계망)", "3", "<span class=\"vi\">주변인 관측 수 30일 (OBS_30_CNT_SOCIAL_CIRCLE)</span><span class=\"vi\">주변인 연체 수 30일 (DEF_30_CNT_SOCIAL_CIRCLE)</span><span class=\"vi\">주변인 연체 수 60일 (DEF_60_CNT_SOCIAL_CIRCLE)</span>"], ["제출 서류", "20", "<span class=\"vi\">서류 제출 여부 (FLAG_DOCUMENT_2 ~ FLAG_DOCUMENT_21, 20개)</span>"], ["신용조회 횟수", "6", "<span class=\"vi\">최근 1시간 (AMT_REQ_CREDIT_BUREAU_HOUR)</span><span class=\"vi\">최근 1일 (AMT_REQ_CREDIT_BUREAU_DAY)</span><span class=\"vi\">최근 1주 (AMT_REQ_CREDIT_BUREAU_WEEK)</span><span class=\"vi\">최근 1개월 (AMT_REQ_CREDIT_BUREAU_MON)</span><span class=\"vi\">최근 3개월 (AMT_REQ_CREDIT_BUREAU_QRT)</span><span class=\"vi\">최근 1년 (AMT_REQ_CREDIT_BUREAU_YEAR)</span>"], ["타 기관 대출 (bureau)", "11", "<span class=\"vi\">대출 건수 (BUREAU_LOAN_COUNT)</span><span class=\"vi\">진행 중 대출 수 (BUREAU_ACTIVE_COUNT)</span><span class=\"vi\">신용금액 합계 (BUREAU_CREDIT_SUM)</span><span class=\"vi\">부채 합계 (BUREAU_DEBT_SUM)</span><span class=\"vi\">연체 합계 (BUREAU_OVERDUE_SUM)</span><span class=\"vi\">최대 연체액 (BUREAU_CREDIT_MAX_OVERDUE)</span><span class=\"vi\">최대 연체일수 (BUREAU_OVERDUE_DAYS_MAX)</span><span class=\"vi\">대출 기록 유무<b class=\"sf\">★</b> (BUREAU_HAS_RECORD)</span><span class=\"vi\">대출 대비 부채 비율<b class=\"sf\">★</b> (BUREAU_DEBT_CREDIT_RATIO)</span><span class=\"vi\">대출 대비 연체 비율<b class=\"sf\">★</b> (BUREAU_OVERDUE_CREDIT_RATIO)</span><span class=\"vi\">평균 대출액<b class=\"sf\">★</b> (BUREAU_AVG_CREDIT)</span>"]],{num:[1]})}</div>`;
+
+V.derived=()=>`${bl(["최종 모델에 남은 직접 만든 변수 10개: 비율·평균 6, 단위 변환 2, 결측·기록 유무 표시 2","만들었다가 제거: DAYS_EMPLOYED_ANOM, EMPLOYED_AGE_RATIO, HAS_HOUSING_INFO (상관 0.9 이상 중복)"])}<div style="margin-top:10px">${table(["변수","만든 방법","만든 이유"],[["소득 대비 대출금액 비율 (CREDIT_INCOME_RATIO)", "대출금액이 연 소득의 몇 배인지. 연 소득이 0이면 결측", "소득에 비해 큰 대출인지 확인"], ["소득 대비 월 상환액 비율 (ANNUITY_INCOME_RATIO)", "월 상환액이 연 소득의 몇 배인지. 연 소득이 0이면 결측", "소득 중 상환 부담 확인"], ["상품가격 대비 대출금액 비율 (CREDIT_GOODS_RATIO)", "대출금액이 상품가격의 몇 배인지. 1보다 크면 상품가격보다 더 빌린 것", "상품값 이상으로 빌린 고객을 구분. 열 단위 SHAP 3위"], ["나이 (AGE_YEARS)", "출생일수는 오늘 기준 며칠 전인지를 음수로 적은 값이라, 부호를 바꿔 365일로 묶어 연 단위로 바꿈", "읽기 쉬운 단위로 변환. 원래 변수와 상관 −1이라 원래 변수 제거"], ["근속연수 (EMPLOYED_YEARS)", "근속일수를 같은 방식으로 연 단위로 바꿈. 오류 코드 365243은 결측 처리", "같은 이유. 오류 코드는 표시 변수로 먼저 보존"], ["대출 대비 타 기관 부채 비율 (BUREAU_DEBT_CREDIT_RATIO)", "타 기관 부채 합계가 신용금액 합계의 몇 배인지. 신용금액이 0이면 결측", "한도 중 이미 쓴 빚의 비중 확인"], ["대출 대비 타 기관 연체 비율 (BUREAU_OVERDUE_CREDIT_RATIO)", "타 기관 연체 합계가 신용금액 합계의 몇 배인지. 신용금액이 0이면 결측", "금액 규모가 다른 고객의 연체를 같은 잣대로 비교"], ["평균 대출액 (BUREAU_AVG_CREDIT)", "타 기관 신용금액 합계를 대출 건수로 나눈 건당 평균. 기록이 없으면 결측", "건당 대출 규모 확인"], ["주거정보 결측 개수 (HOUSING_NA_CNT)", "거주 건물 정보 14개 중 비어 있는 개수(0~14). 채우기 전에 먼저 계산", "건물 정보가 없다는 사실 자체를 보존"], ["대출 기록 유무 (BUREAU_HAS_RECORD)", "타 기관 대출 기록이 있으면 1, 없으면 0. 약 14.3%가 기록 없음", "기록 없음을 0으로 채워도 구분되도록 먼저 생성"]],{})}</div>`;
+
+V.dmap=()=>`<div class="dm"><div class="f"><div class="k">모델 입력</div><b>application_train</b><div class="s">현재 대출 신청 정보</div><div class="n">307,511 × 122</div></div><div class="op">+</div><div class="f"><div class="k">모델 입력</div><b>bureau</b><div class="s">외부 금융기관 대출 이력</div><div class="n">1,716,428 × 17 → 고객별 9개로 집계</div></div><div class="op">→</div><div class="res"><div class="sm">고객번호로 결합</div><div class="big">104개</div><div class="sm">변수 · 학습에 사용</div></div></div>
+<div class="dmu"><div class="t">사용하지 않은 파일 6개 <span>(한계로 남김)</span></div><div class="cs"><span class="cp am">previous_application <i>수익 계산의 마진 가정 참고</i></span></div><div class="cs" style="margin-top:6px"><span class="cp" style="background:none;border:none;padding-left:0;color:var(--mut)">그 외 5개</span><span class="cp">bureau_balance</span><span class="cp">POS_CASH_balance</span><span class="cp">credit_card_balance</span><span class="cp">installments_payments</span><span class="cp">application_test</span></div></div>`;
+
+const prac=t=>`<div class="prac"><b>실무 관점</b><span>${t}</span></div>`;
+/* EDA 읽는 법 */
+V.eda=()=>`<div class="card" style="margin-bottom:16px"><h3>수치형 변수</h3><p class="note" style="margin:-4px 0 6px">변수 하나만으로 부도와 정상을 얼마나 가르는지 (AUC)</p><div class="grid g2" style="align-items:center"><div>${dbar([{l:"외부 신용점수 3 (EXT_SOURCE_3)",v:.3206},{l:"외부 신용점수 1 (EXT_SOURCE_1)",v:.3343},{l:"외부 신용점수 2 (EXT_SOURCE_2)",v:.3439},{l:"나이 (DAYS_BIRTH)",v:.5830},{l:"근속일수 (DAYS_EMPLOYED)",v:.5824}],{w:680,L:240,min:.25,max:.65,label:"변수별 부도 구분력 AUC"})}</div><div>${bl(["0.5 = 구분 못함, 0.5에서 멀수록 구분 잘함","0.5보다 작으면 값이 낮을수록 부도, 크면 값이 높을수록 부도","<b>외부 신용점수가 낮고 나이가 어릴수록 부도가 많다</b>","근속이 짧을수록 부도가 많고, 외부 신용점수가 가장 강한 신호"])}</div></div><div style="margin-top:20px"><p class="note" style="margin:0 0 8px"><b>계산 과정</b> · 변수 하나씩 부도·정상 집단을 비교</p><div class="flow">${[["1","대상 선정","수치형 53개 (정답·ID, 0/1 플래그, MEDI·MODE 제외)"],["2","집단 나누기","변수마다 결측을 빼고 부도 집단과 정상 집단으로 분리"],["3","순위 검정","Mann-Whitney U: 값을 순위로 비교해 치우친 금액 변수나 극단값에도 안전"],["4","AUC로 환산","AUC = U ÷ (부도 수 × 정상 수) = 부도 값이 정상 값보다 클 확률"],["5","순위 매기기","|AUC − 0.5|가 큰 순서로 상위 변수를 막대로 표시"]].map(a=>`<div class="fs"><div class="n">${a[0]}</div><div class="c">${a[1]}</div><div class="w">${a[2]}</div></div>`).join("")}</div><div style="margin-top:14px"></div>${table(["변수","부도 중앙값","정상 중앙값","AUC","읽기"],[["외부 신용점수 3","0.379","0.546","0.321","낮을수록 부도"],["외부 신용점수 1","0.362","0.518","0.334","낮을수록 부도"],["외부 신용점수 2","0.440","0.574","0.344","낮을수록 부도"],["나이 (DAYS_BIRTH)","−14,282일","−15,877일","0.583","값이 클수록 어림 → 어릴수록 부도"],["근속일수 (DAYS_EMPLOYED)","−1,230일","−1,691일","0.582","근속이 짧을수록 부도"]],{num:[1,2,3]})}<p class="note" style="margin:8px 0 0">모델을 만들기 전, 변수 하나씩 본 관계이며 인과가 아님. DAYS_BIRTH·DAYS_EMPLOYED는 기준일로부터의 일수라 음수로 기록됨</p></div></div>
+<div class="card"><h3>범주형 변수</h3><p class="note" style="margin:-4px 0 6px">효과 크기 (Cramér의 V)와 집단별 부도율</p><div class="grid g2" style="align-items:start"><div>${vbar([{l:"직업",v:.0801,t:"0.080"},{l:"조직 유형",v:.0723,t:"0.072"},{l:"소득 유형",v:.0638,t:"0.064"},{l:"학력",v:.0576,t:"0.058"},{l:"성별",v:.0547,t:"0.055"}],{w:560,h:300,max:.12,dec:2,ticks:3,ref:{v:.1,t:"0.1 (약한 관계 기준)"},ls:12,label:"범주형 변수별 효과 크기"})}</div><div>${vbar([{l:"대학원*",v:1.83,t:"1.83%"},{l:"대졸",v:5.36,t:"5.36%"},{l:"대학 중퇴",v:8.48,t:"8.48%"},{l:"고졸",v:8.94,t:"8.94%"},{l:"중졸 이하",v:10.93,t:"10.93%",c:CR}],{w:560,h:320,max:14,unit:"%",ref:{v:8.07,t:"전체 8.07%"},ls:11.5,label:"학력별 부도율"})}<p class="note">* 164명으로 표본이 매우 작음</p></div></div><p class="note" style="margin:18px 0 6px"><b>Cramér의 V란</b> · 범주(예: 학력)에 따라 부도율이 얼마나 달라지는지를 0~1로 나타낸 값</p>
+<div class="flow">${[["①","범주별 부도 수 세기","변수 값(범주)과 부도 여부(0/1)로 교차표를 만듦 (결측도 하나의 범주)"],["②","카이제곱(χ²)","범주와 부도가 무관할 때 기대되는 부도 수와 실제가 얼마나 다른지 합산"],["③","V로 환산","V = √( χ² ÷ n ), n = 전체 고객 수. 부도 여부가 두 값이라 0~1로 맞춰짐"]].map(a=>`<div class="fs"><div class="n">${a[0]}</div><div class="c">${a[1]}</div><div class="w">${a[2]}</div></div>`).join("")}</div>
+${bl(["0 = 범주가 달라도 부도율이 같음, 1 = 범주만 알면 부도 여부를 정확히 맞힘. 보통 0.1 미만이면 약한 관계","표본이 30만 명이라 거의 모든 변수가 유의(p-value 작음)하므로, 유의성 대신 이 효과 크기로 순위를 매김","상위 5개 모두 0.06~0.08로 개별 효과는 작음","그래도 낮은 학력, 운전사·저숙련 직군은 부도율이 평균보다 높음"])}</div>
+`;
+/* 전처리 흐름: 단계별 이유 */
+V.flow=()=>{const st=(n,c,d,w,f)=>`<div class="fs${f?" f":""}"><div class="n">${n}</div><div class="c">${c}</div>${d?`<div class="d">${d}</div>`:""}<div class="w">${w}</div></div>`;
+ return `<div class="flow">${st(131,"병합 후 변수","","신청 122 + 외부 대출 이력 9 (고객번호로 결합)")}${st(103,"MEDI·MODE 삭제","−28","같은 주거 정보를 평균·중앙값·최빈값으로 3번 적은 것 → 평균만 남김")}${st(106,"결측 플래그 직접 추가","+3","주거 정보·외부 대출 기록이 ‘없다’는 사실을, 값을 채우기 전에 0/1로 보존. 나머지 결측 변수의 지시변수는 분할 후 파이프라인이 자동 생성(→ 259열)")}${st(116,"파생변수 추가","+10","비율·연수처럼 의미가 큰 변수 10개 직접 생성")}${st(106,"고상관 중복 제거","−10","상관 0.9 이상 쌍은 한쪽만 유지")}${st(104,"모델 입력","−2 (TARGET, ID)","수치형 88 + 범주형 16. 정답·식별번호 제외")}${st(259,"파이프라인 후 열","","범주형 원-핫 + 결측 지시변수",1)}</div>`};
+const _drops=V.drops;
+V.drops=()=>`<div class="grid g2">${card("① MEDI·MODE 28개 삭제",["주거 정보 14항목(아파트 면적, 엘리베이터 수, 건물 층수 등)이 평균(AVG)·중앙값(MEDI)·최빈값(MODE) 세 가지로 중복 제공됨","MEDI 14개 + MODE 14개 삭제, AVG 14개 유지","MODE에만 있는 5개(건물 유형, 벽 재질, 총면적 등)는 그대로 유지","이유: 같은 정보를 세 번 적은 것이라 새 정보가 없고, SHAP 중요도가 세 변수로 쪼개져 해석이 흐려짐"],"t")}${card("② 고상관 중복 10개 삭제",["그 밖에 상관계수 0.9 이상인 쌍은 한쪽만 유지","아래 표: 삭제한 변수 → 유지한 변수"],"t")}</div><div style="margin-top:14px">`+_drops()+`</div>`;
+/* train / valid */
+V.tv=()=>`<div class="tv"><div class="tr"><b>train 80% · 246,008명</b></div><div class="va"><b>valid 20% · 61,503명</b></div></div><div style="height:12px"></div>`;
+/* kappa */
+V.kappa=()=>`<div class="grid g2">${card("kappa란",["두 모델이 같은 고객에게 매긴 등급이 얼마나 일치하는지 재는 값","우연히 맞는 경우를 빼고 계산","1 = 완전 일치, 0 = 우연 수준"],"t")}${card("가중(quadratic) kappa",["등급 차이가 클수록 큰 벌점: 3등급 vs 4등급은 가벼운 불일치, 1등급 vs 10등급은 큰 불일치","10등급처럼 순서가 있는 값에 적합"],"t")}</div>${call(["네 모델 사이 kappa <b>0.89~0.97</b>: 모델이 달라도 같은 사람을 위험하다고 봄","스코어카드와 XGBoost 등급의 kappa도 0.89"])}`;
+/* 보정 */
+const _calib=V.calib;
+V.calib=()=>`<div class="grid g2">${card("왜 보정이 필요한가",["클래스 가중치로 학습한 모델의 점수는 확률이 아님: 평균 예측 부도확률 39~42% vs 실제 8.07%","컷오프 수익 계산처럼 부도확률을 금액으로 바꿀 때는 실제 확률이 필요"],"r")}${card("Isotonic 보정이란",["점수가 높을수록 부도율이 높아지는 순서는 지키면서, 점수 → 실제 부도율로 계단식 대응표를 학습","validation을 반으로 나눠 한쪽에서 학습, 다른 쪽에 적용 (같은 데이터로 평가하는 착시 방지)","ECE = 모델이 말한 부도확률과 실제 부도율의 평균 어긋남. 보정 후 0.31 → 0.002"],"t")}</div><div style="margin-top:14px">`+_calib()+`</div>`;
+/* 스코어카드 */
+const _score=V.score;
+V.score=()=>prac("금융권 신용평가의 표준 방식인 스코어카드를 같은 데이터로 직접 구성. 구간표 하나로 점수가 왜 그렇게 나왔는지 설명할 수 있음")+table(["단계","한 일","설정"],[["① 구간화","변수를 구간으로 나눔","수치형은 분위수 10구간, 범주형은 범주별 (1% 미만은 ‘기타’), 결측은 별도 구간"],["② WoE","구간의 위험도를 숫자로","ln(정상 비중 ÷ 부도 비중). 부도가 많은 구간일수록 음수"],["③ 변수 선택","구분력(IV)으로 선별","IV 0.02~0.6, 변수 간 상관 0.7 미만, 최대 20개 (후보 39개 → 20개)"],["④ 로지스틱 회귀","WoE를 입력으로 학습","train만 사용, 클래스 가중치 없음"],["⑤ 점수 변환","확률을 점수로","600점 = 정상:부도 50:1, 20점마다 부도 위험 2배. validation 평균 568점"]],{})+`<p class="note" style="margin:14px 0 6px"><b>예) 외부 신용점수 3의 구간별 점수</b> (20개 변수의 점수를 더하면 고객 점수)</p>`+table(["구간","고객 비율","실제 부도율","점수"],[["하위 0~10%","8.0%","19.9%","4"],["하위 30~40%","8.1%","7.9%","28"],["상위 10%","8.0%","3.3%","50"],["결측","19.8%","9.3%","24"]],{num:[1,2,3]})+`<div style="margin-top:14px">`+_score()+`</div>`;
+/* 10등급 */
+const _grade=V.grade;
+V.grade=()=>prac("금융권은 점수 대신 등급으로 승인 기준을 정함. 이 등급이 뒤의 컷오프(몇 등급까지 승인할지)의 토대")+card("10등급을 나눈 기준",["validation 61,503명을 예측 부도확률 순서로 줄 세워 약 6,150명씩 10등분","1등급 = 위험이 가장 낮은 10%, 10등급 = 가장 높은 10%","나눌 때 정답(TARGET)은 쓰지 않고 점수 순위만 사용","나눈 뒤 실제 부도율을 확인해 등급이 오를수록 부도율이 오르는지 검증"],"t")+`<div style="margin-top:14px">`+_grade()+`</div>`;
+/* 시드 재학습 vs 표본 재추출 */
+V.stabWhy=()=>table(["실험","바꾼 것","확인하려는 것"],[["표본 재추출 (10회)","학습이 끝난 XGBoost 1개는 그대로 두고, validation에서 3,000명을 다시 뽑아 SHAP 계산","데이터를 조금 바꿔도 설명이 같은가"],["시드 재학습 (5개)","난수 시드(학습 중 무작위 요소의 시작값)만 바꿔 XGBoost를 5번 새로 학습하고, 같은 3,000명으로 SHAP 계산","모델 자체가 달라져도 설명이 같은가"]],{})+`<p class="note" style="margin:8px 0 14px">CV(변동계수) = 표준편차 ÷ 평균. 반복할 때마다 변수 중요도가 평균 대비 몇 % 흔들리는지 나타냄</p>`;
+
+/* ---- 컷오프 화면: 수익을 함께 고려한 계산 ---- */
+const _cases3=V.cases;
+V.cases=()=>{
+ const m=20,L=60,fm=x=>(x>=0?"+":"")+f1(x)+"%";
+ const row=g=>{const p=GR[g-1],gain=(100-p)*m/100,loss=p*L/100,net=gain-loss;return[g+"등급",f1(p)+"%","+"+f1(gain)+"%","−"+f1(loss)+"%",fm(net),net>0?"승인":"거절"]};
+ const be=m/(m+L)*100;
+ const sc=[[10,80,"① 보수형"],[20,60,"② 균형형"],[30,60,"③ 성장형"]];
+ const res=sc.map(s=>{let sp=0,sd=0,best=0,bp=-1e9,lim=0;GR.forEach((p,i)=>{sp+=cprof(p,s[0],s[1])/10;sd+=p;if(sp>bp){bp=sp;best=i+1}if(sd/(i+1)<=5)lim=i+1});return{n:s[2],lim,best}});
+ const st=(n,c,w,f)=>`<div class="fs${f?" f":""}"><div class="n">${n}</div><div class="c">${c}</div><div class="w">${w}</div></div>`;
+ const blk=`<div class="card" style="margin:16px 0"><h3>이 연구의 차이: 부도율이 아니라 기대손익으로 컷오프를 정한다</h3>
+ <p class="note" style="margin:-4px 0 10px">부도 확률(PD)만 보면 “몇 % 이하만 받자”에서 끝나지만, 마진과 손실을 함께 곱하면 등급마다 받을지 말지가 수익으로 결정된다</p>
+ <div class="flow">${st("① PD","등급별 부도확률","XGBoost 예측을 Isotonic으로 보정한 확률 (실제 부도율과 맞춤)")}${st("② 기대손익","고객 1명당","대출금액 × [ (1−PD) × 순마진 − PD × 손실률 ]")}${st("③ 승인 판단","기대손익 &gt; 0","손익분기 PD = 마진 ÷ (마진 + 손실률). 이보다 PD가 낮은 등급을 승인",1)}</div>
+ <p class="note" style="margin:16px 0 6px"><b>계산 예: 균형형 (순마진 ${m}%, 손실률 ${L}%) → 손익분기 PD ${f1(be)}%</b></p>
+ ${table(["등급","부도율 (PD)","기대 이익 (1−PD)×"+m+"%","기대 손실 PD×"+L+"%","기대손익","판정"],[8,9,10].map(row),{num:[1,2,3,4]})}
+ <div class="asis" style="margin-top:16px"><div class="card gy"><h3>부도만 보면</h3><b>부도율 상한 5% → ${res.map(r=>r.lim).every(v=>v==res[0].lim)?"세 시나리오 모두 "+res[0].lim+"등급":res.map(r=>r.n+" "+r.lim+"등급").join(" · ")}</b><div class="mut" style="font-size:14px;margin-top:4px">마진·손실률이 달라도 같은 컷오프</div></div><div class="ar">→</div><div class="card gs"><h3>수익도 함께 보면</h3><b>${res.map(r=>r.n+" "+r.best+"등급").join(" · ")}</b><div class="mut" style="font-size:14px;margin-top:4px">마진·손실률에 따라 컷오프가 달라짐 (기대손익 최대 기준)</div></div></div>
+ <p class="note" style="margin-top:8px">순마진·손실률은 가정이다 (근거와 한계는 아래 표 설명 참고).</p></div>`;
+ 
+ /* 부도만 볼 때 vs 수익을 연결할 때: 승인 등급 상한별 비교 (1등급이 위) */
+ const pfk=(k,m2,L2)=>{let sp=0;for(let i=0;i<k;i++)sp+=cprof(GR[i],m2,L2)/10;return sp};
+ const best=sc.map(s=>{let b=1,bv=-1e9;for(let k=1;k<=10;k++){const v=pfk(k,s[0],s[1]);if(v>bv){bv=v;b=k}}return b});
+ const rowsC=[];for(let k=1;k<=10;k++){const ix=10-k;
+  rowsC.push({c:[k==10?"10등급까지 (전원 승인)":k+"등급까지 (승인 "+k*10+"%)",CBAD[ix].toFixed(2)+"%",CCATCH[ix].toFixed(1)+"%",CNORM[ix].toFixed(1)+"%"].concat(sc.map((s,j)=>{const v=pfk(k,s[0],s[1]);const txt=fm(v);return best[j]==k?`<span style="background:#d6efe4;color:#0b6b4a;border-radius:6px;padding:2px 8px;font-weight:800">${txt} ★</span>`:txt})),hl:0})}
+ const cmp=`<div class="card nm" style="margin:16px 0"><h3>컷오프 비교: 부도만 볼 때 vs 수익을 연결할 때</h3>
+ <p class="note" style="margin:-4px 0 10px">같은 등급 컷오프(몇 등급까지 승인)를 두 관점으로 읽는다. 왼쪽 세 열은 <b>부도만</b>, 오른쪽 세 열은 <b>수익을 연결</b>한 기대손익(대출금액 대비 %)</p>
+ ${table(["승인 범위 (컷오프)","승인 고객 부도율","걸러낸 부도","정상 거절","① 보수형","② 균형형","③ 성장형"],rowsC,{num:[1,2,3,4,5,6]})}
+ <div class="note" style="margin-top:10px">${bl(["부도만 보면 1등급만 받을수록 부도율은 낮아지고 걸러낸 부도는 늘어, 어디서 멈출지 정해지지 않음","수익을 연결하면 기대손익에 정점(★)이 생겨 컷오프가 정해지고, 마진·손실률에 따라 정점이 달라짐 (보수형 "+best[0]+"등급, 균형형 "+best[1]+"등급, 성장형 "+best[2]+"등급까지)","기대손익 = 신청자 전체 대비 (대출금액 대비 %), 순마진·손실률은 가정"])}</div></div>`;
+ return _cases3().replace('<div class="chips cases"',blk+cmp+'<div class="chips cases"');
+};
+
+/* ---- 결론: 프로젝트 흐름(설명 검증 → 공정성 → 수익 기반 승인 기준)에 맞춤 ---- */
+V.concl=()=>`<div class="grid g3">${card("1 · 설명은 믿고 쓸 만하다",["모델이 달라도 같은 사람을 위험으로 판단 (등급 kappa 0.89~0.97)","설명은 대체로 안정적: 시드 재학습이 표본 재추출보다 더 흔들리고, 변수 단위로 묶으면 완화 (CV 4.83% → 2.83%)"],"t")}${card("2 · 안정적이어도 공정하진 않다",["남성이 고위험으로 더 자주 분류됨 (고위험 비율 40% vs 25%)","성별을 빼면 격차 약 40% 감소, 대리 변수가 남아 별도 점검 필요"],"r")}${card("3 · 승인 기준은 수익으로 정한다",["외부 점수만 쓸 때보다 자체 모형이 더 가려냄 (AUC 0.717 → 0.765)","등급별 기대손익으로 컷오프를 정하면 마진·손실률에 따라 7·9·10등급으로 달라짐"],"t")}</div>
+<div class="card" style="margin-top:16px"><h3>한계와 향후 과제</h3><p class="note" style="margin:-4px 0 10px">마진·손실률은 가정 · SHAP은 XGBoost 중심 · 튜닝·별도 테스트 세트 없음 · 성별 점검은 통계적 점검(법적 판단 아님)</p>${table(["한계","내용","향후 과제"],[["수익 가정","순마진·손실률은 가정이고, 손실률은 근거 데이터가 없음","실제 회수·손실 데이터로 교체해 컷오프 재계산"],["SHAP 실험 범위","XGBoost 중심, 시드 5개","모델 간 SHAP 비교"],["튜닝·검증","튜닝하지 않음, 별도 테스트 세트 없음 (트리 모델 train−valid 0.05~0.07)","튜닝 후 독립 데이터로 확인"],["공정성","성별만 다룸, 법적 판단은 하지 않음","다른 민감 변수와 대리 변수 점검"]])}</div>`;
+
+/* ---- 결측 지시변수: 그림·표로 설명 (한계 항목 제거) ---- */
+V.indic=()=>{
+ const st=(n,c,w,f)=>`<div class="fs${f?" f":""}"><div class="n">${n}</div><div class="c">${c}</div><div class="w">${w}</div></div>`;
+ const cell=(v,hl)=>`<span style="${hl?"background:#fff3d6;border-radius:6px;padding:2px 8px;font-weight:700":""}">${v}</span>`;
+ return `<div class="card" style="margin-bottom:16px"><h3>결측 지시변수란</h3><p class="note" style="margin:-4px 0 10px">비어 있던 값을 채우되, “비어 있었다”는 사실은 0/1 열로 따로 남긴 것</p>
+ <div class="flow">${st("① 빈칸","값이 비어 있음","예: 외부 신용점수 1을 못 받은 고객")}${st("② 채움","중앙값으로 대치","모델은 숫자만 받을 수 있어 중앙값(약 0.50)으로 채움")}${st("③ 표시","0/1 열을 새로 추가","비어 있었으면 1, 값이 있었으면 0. 채우면서 사라지는 정보를 보존",1)}</div>
+ <p class="note" style="margin:14px 0 6px"><b>예시</b> · 외부 신용점수 1 (가상의 고객 3명)</p>
+ ${table(["고객","원래 값","채운 뒤 (모델 입력)","결측 지시변수 (새 열)"],[["A",cell("0.62"),"0.62",cell("0",0)],["B",cell("(빈칸)",1),cell("0.50 (중앙값)",1),cell("1",1)],["C",cell("0.35"),"0.35",cell("0",0)]],{num:[2,3]})}
+ <p class="note" style="margin-top:8px">B와 A·C는 모델에게 같은 점수대로 보이지만, 지시변수로 “B는 원래 비어 있었다”를 구분할 수 있다.</p></div>
+ <div class="card"><h3>왜 따로 남기나: 비어 있다는 것 자체가 부도율과 관련</h3><p class="note" style="margin:-4px 0 6px">값만 채우면 이 차이가 사라진다 (전체 신청자 평균 부도율 8.07%)</p>
+ <div class="grid g2"><div>${vbar([{l:"0개",v:7.30,t:"7.30%",c:CG},{l:"1개",v:8.18,t:"8.18%",c:CG},{l:"2개",v:9.92,t:"9.92%",c:CR}],{w:460,h:280,max:12,dec:0,ticks:3,unit:"%",label:"외부 신용점수 결측 개수별 부도율"})}<p class="note" style="margin-top:6px">외부 신용점수 3개 중 비어 있는 개수별 부도율 (3개 모두 결측은 172명이라 제외)</p></div><div>${vbar([{l:"기록 있음",v:7.72,t:"7.72%",c:CG},{l:"기록 없음",v:10.34,t:"10.34%",c:CR}],{w:460,h:280,max:12,dec:0,ticks:3,unit:"%",label:"신용조회 기록 유무별 부도율"})}<p class="note" style="margin-top:6px">외부 신용조회 횟수(AMT_REQ_CREDIT_BUREAU_*)가 비어 있는 고객 41,519명 vs 있는 고객 265,992명</p></div></div>
+ <div class="note" style="margin-top:10px">${bl(["결측 개수가 늘수록 부도율이 올라감 (7.30% → 9.92%)","결측이 있던 수치형 열마다 지시변수가 자동으로 만들어짐 (범주형은 ‘Unknown’ 범주가 같은 역할)"])}</div></div>`};
+
+/* ---- 성능 지표 설명 ---- */
+V.metricHelp=()=>`<div class="grid g3" style="margin-top:12px">${card("ROC-AUC",["부도 고객과 정상 고객을 한 명씩 뽑았을 때, 부도 고객에게 더 높은 위험 점수를 줄 확률","0.5 = 찍는 수준, 1 = 완벽"],"t")}${card("PR-AUC",["위험하다고 찍은 고객 중 실제 부도 비율과, 실제 부도 고객 중 찾아낸 비율을 함께 본 값","부도가 드문 데이터에 엄격함. 찍는 수준 = 부도율 0.081"],"t")}${card("KS",["부도 고객과 정상 고객의 점수 분포가 가장 크게 벌어진 거리","0~1, 클수록 잘 구분. 신용평가에서 흔히 사용"],"t")}</div>`;
+
+V.metricHelp=()=>`<div class="grid g3" style="margin-top:12px">${card("ROC-AUC",["<code>TPR = TP ÷ (TP + FN)</code>","<code>FPR = FP ÷ (FP + TN)</code>","임계값을 바꿔 가며 (FPR, TPR) 점을 이은 ROC 곡선의 <b>아래 면적</b>","0.5 = 찍는 수준, 1 = 완벽"],"t")}${card("PR-AUC",["<code>Precision = TP ÷ (TP + FP)</code>","<code>Recall = TP ÷ (TP + FN)</code>","임계값을 바꿔 가며 (Recall, Precision) 점을 이은 곡선의 <b>아래 면적</b>","찍는 수준 = 부도율 0.081"],"t")}${card("KS",["<code>KS = max | TPR − FPR |</code>","임계값을 바꿔 가며 부도 고객과 정상 고객의 누적 비율 차이가 가장 큰 값","0~1, 클수록 잘 구분"],"t")}</div><p class="note" style="margin-top:6px">TP = 부도를 부도로 맞힘 · FN = 부도를 놓침 · FP = 정상을 부도로 오판 · TN = 정상을 정상으로 맞힘</p>`;
+
+V.metricHelp=()=>{
+ const M=["LR","LightGBM","XGBoost","RF"],cs=[CG,CG,CG,CG];
+ const ch=(vals,o)=>vbar(vals.map((v,i)=>({l:M[i],v,t:v.toFixed(3),c:cs[i]})),Object.assign({w:300,h:230,dec:2,ticks:3,ls:11},o));
+ return `<div class="grid g3" style="margin-top:12px">${card("ROC-AUC",["<code>TPR = TP ÷ (TP + FN)</code>","<code>FPR = FP ÷ (FP + TN)</code>","임계값을 바꿔 (FPR, TPR) 점을 이은 곡선의 <b>아래 면적</b>"],"t")}${card("PR-AUC",["<code>Precision = TP ÷ (TP + FP)</code>","<code>Recall = TP ÷ (TP + FN)</code>","임계값을 바꿔 (Recall, Precision) 점을 이은 곡선의 <b>아래 면적</b>"],"t")}${card("KS",["<code>KS = max | TPR − FPR |</code>","임계값을 바꿔 부도·정상 고객의 누적 비율 차이가 가장 큰 값"],"t")}</div>
+ <div class="grid g3" style="margin-top:10px"><div class="card">${ch([.7571,.7659,.7650,.7470],{max:1,ref:{v:.5,t:""},label:"모델별 ROC-AUC"})}</div><div class="card">${ch([.2426,.2594,.2575,.2279],{max:.4,ref:{v:.0807,t:""},label:"모델별 PR-AUC"})}</div><div class="card">${ch([.383,.401,.398,.367],{max:.6,label:"모델별 KS"})}</div></div><p class="note" style="margin-top:6px">TP = 부도를 부도로 맞힘 · FN = 부도를 놓침 · FP = 정상을 부도로 오판 · TN = 정상을 정상으로 맞힘 · 세 지표 모두 클수록 좋음 · 빨간 점선 = 찍는 수준 (ROC-AUC 0.5, PR-AUC 0.081)</p>`};
+
+/* ---------- 탐색 모드: 단계와 펼침 항목 ---------- */
+const STEPS=[
+{id:"data",no:"01",title:"데이터 소개",head:"30.7만 명의 신청 데이터, 부도는 8.07%뿐",
+ hero:()=>`${metrics([["307,511명","신청자 · application_train 122변수"],["1,716,428건","bureau 과거 거래 → 고객별 9변수로 집계"],["131개","SK_ID_CURR로 결합한 병합 후 변수"]])}<div style="margin-top:16px">${V.imb()}</div>${call(["불균형이 커서 <b>Accuracy 대신 AUC</b>로 평가","ROC-AUC · PR-AUC · KS 사용"])}`,
+ det:[{t:"데이터 구성",s:"8개 CSV 중 3개를 사용",b:()=>V.dmap()},{t:"모델 입력 변수 104개",s:"어떤 변수를 썼는지 전체 목록",b:()=>V.vars()}]},
+{id:"eda",no:"02",title:"탐색적 데이터 분석",head:"부도와 관련이 큰 변수는 무엇인가",
+ hero:()=>V.eda(),
+ det:[]},
+{id:"prep",no:"03",title:"데이터 전처리",head:"누수 없이 만든 전처리: 131개 → 입력 104개 → 259열",
+ hero:()=>`${V.flow()}${call(["결측은 <b>삭제하지 않고 보존</b>","이상치는 <b>삭제하지 않고 압축</b>","모든 통계를 train으로만 계산해 누수 차단"])}`,
+ det:[{t:"결측 현황과 처리",s:"결측률이 높은 변수, 변수별 처리 방법과 이유",b:()=>V.edaMiss()+'<div style="margin-top:18px">'+V.miss()+'</div>'},{t:"이상치 처리",s:"삭제하지 않고 종류별로 다르게 처리",b:V.outlier},{t:"제거한 변수 38개",s:"MEDI·MODE 28개 + 고상관 10개, 이유와 목록",b:V.drops},{t:"결측 지시변수",s:"무엇이고 왜 만들었나",b:V.indic},{t:"분할과 불균형 처리",s:"8:2 층화 분할, SMOTE 대신 클래스 가중치",b:V.split},{t:"직접 만든 변수 10개",s:"어떻게 만들었고 왜 만들었나",b:V.derived}]},
+{id:"model",no:"04",title:"모델 개발과 성능 평가",head:"네 모델의 성능 차이는 작다",
+ hero:()=>`${V.tv()}${V.models()}${V.metricHelp()}<div style="margin-top:14px">${V.aucBars()}</div>${call(["LightGBM·XGBoost는 <b>동률</b> 수준 (차이 0.0009)","모든 비교는 validation 기준, 튜닝 미실시"])}`,
+ det:[{t:"10등급으로 나누기",s:"실무 관점 · 나눈 기준과 단조성",b:()=>V.grade().replace(V.gradeChart(),"")},{t:"신뢰구간과 과적합",s:"모델 간 차이는 작고 트리 모델은 과적합 경향",b:V.ci},{t:"모델 간 등급 일치",s:"같은 사람을 위험하다고 본다",b:V.kappa}]},
+{id:"shap",no:"05",title:"SHAP 분석",head:"설명은 대체로 안정적이지만, 안정적이라고 공정한 것은 아니다",
+ hero:()=>`${metrics([["4.83% → 2.83%","시드 재학습 CV, 변수 단위로 묶으면 줄어든다"],["5위","성별(CODE_GENDER)의 변수 단위 중요도 순위"],["약 40%","성별을 빼면 줄어드는 성별 격차. 대리 변수는 남는다","r"]])}${call("연구 질문 · ① 모델이 달라도 설명이 같은가 ② 같은 모델을 다시 학습해도 유지되는가 ③ 성별 같은 민감 변수는 어떻게 쓰이는가")}`,
+ det:[{t:"변수 중요도",s:"외부 신용점수가 설명의 중심",b:V.shapTop},{t:"설명의 안정성",s:"실험 방식과 전체 수치",b:()=>V.stabWhy()+'<div style="margin-top:14px">'+V.stab()+'</div>'},{t:"상위 순위의 안정성",s:"변수 단위 상위 순위는 거의 그대로",b:V.top5},{t:"공정성 · 성별 격차",s:"남성이 고위험으로 더 자주 분류된다",b:()=>`<div>${V.fair()}</div><div class="note" style="margin-top:10px">${bl(["같은 등급에서 성별 부도율은 거의 겹쳐 등급의 의미는 비슷","그러나 고위험 비율 F/M 0.615는 실제 부도율 비율(0.688)보다 격차가 큼"])}</div>`},{t:"성별 제외 재학습",s:"격차는 줄지만 남는다",b:()=>`<div>${V.abl()}</div><div style="margin-top:12px">${bl(["AUC 손실 0.0022: 작지만 시드 변동(0.0003~0.0008)보다는 큼","남은 격차 = 대리 변수 + 실제 부도율 차이 (여성 7.0%, 남성 10.2%)","성별을 뺀 변수만으로 성별을 맞히는 AUC <b>0.893</b>","단서: FLAG_OWN_CAR 58%, OCCUPATION_TYPE 18%"])}</div>`}]},
+{id:"result",no:"06",title:"기대효과와 결론",head:"심사 기준 수립과 모형 관리에 활용할 수 있다",
+ hero:()=>V.impact(),det:[{t:"결론과 한계",s:"세 가지 결론, 남은 과제",b:V.concl}]}];
+
+/* ---------- 앞 내용 요약 레일 ---------- */
+const RC=[
+ {l:"개요",b:"설명 검증 + 컷오프",s:"예측에서 승인 기준까지"},
+ {l:"데이터",b:"30.7만 명",s:"부도 8.07%",v:[91.9,8.1],hi:1},
+ {l:"EDA",b:"외부 신용점수",s:"낮을수록 부도 ↑",v:[.18,.17,.16,.08,.08]},
+ {l:"전처리",b:"131 → 104개",s:"누수 없이 정리",v:[131,103,106,116,106,104]},
+ {l:"모델",b:"AUC 0.765",s:"네 모델 차이 작음",v:[.0371,.0459,.045,.027]},
+ {l:"등급",b:"1.25% → 28%",s:"단조 증가",v:[1.25,1.95,2.8,3.25,4.44,5.98,7.28,11.28,14.36,28.13]},
+ {l:"SHAP 설명",b:"외부 점수 중심 · 시드가 더 흔듦",s:"CV 1.2% → 4.8%",v:[1.18,4.83],hi:1},
+ {l:"공정성",b:"고위험 25% vs 40%",s:"성별 제외로 약 40% ↓, 대리 변수는 남음",v:[24.7,40.2],hi:1},
+ {l:"컷오프",b:"수익·전략이 결정",s:"마진·부도율 상한"},
+ {l:"결론",b:"세 가지 결론",s:"설명·공정성·수익"}];
+function rmini(v,hi){const n=v.length,w=66,h=22,bw=Math.min(10,(w-(n-1)*3)/n),mx=Math.max(...v);let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`;v.forEach((a,i)=>{const bh=Math.max(2,h*a/mx),x=i*(bw+3),last=i==n-1;s+=`<rect x="${x}" y="${h-bh}" width="${bw}" height="${bh}" rx="2" fill="${hi&&last?"#B3412E":(last?"#0A5C43":"#8fc9b2")}"/>`});return s+"</svg>"}
+function rail(pi){const from=Math.max(0,pi-4),items=RC.slice(from,pi+1);return `<aside class="rail" aria-label="현재 페이지까지의 설명"><h4>현재 페이지까지</h4><div class="rp">${pi+1} / ${PRES.length} 화면</div>${from>0?`<div class="rm">··· 앞 ${from}개 화면</div>`:""}${items.map((r,i)=>`<div class="ri${from+i==pi?" cur":""}"><div class="l">${from+i+1}. ${r.l}${from+i==pi?" · 지금":""}</div><div class="b">${r.b}</div><div class="s">${r.s}</div>${r.v?rmini(r.v,r.hi):""}</div>`).join("")}</aside>`}
+/* ---------- 발표 모드 화면 (총 420초) ---------- */
+const PRES=[
+{sec:20,no:"프로젝트 개요",t:"부도 예측을 넘어 승인 기준으로: 설명 검증과 수익 기반 컷오프",b:()=>` <div class="asis"><div class="card gy"><h3>AS IS</h3><b>Kaggle Home Credit Default Risk 이진 분류 문제</b><div class="mut" style="font-size:14px;margin-top:4px">대출 신청 30.7만 명의 부도 여부(TARGET)를 맞히는 예측 성능 중심의 문제</div></div><div class="ar">→</div><div class="card gs"><h3>TO BE</h3><b>고객의 부도 가능성을 고려한 심사의 수익성과 안정성 극대화</b><div class="mut" style="font-size:14px;margin-top:4px">이진 분류(부도/정상)가 아닌 10등급으로 나누고, 부도율뿐 아니라 수익까지 반영한 컷오프로 승인 기준 생성</div></div></div></div>
+ <div class="grid g2 lt" style="margin-top:18px">${card("Part 1 · 설명 검증 (SHAP)",["설명의 중심은 무엇이고, 다시 학습해도 유지되는가","외부 신용점수만 쓸 때보다 자체 모형이 더하는 정보는 무엇인가","성별 같은 민감 변수는 어떻게 쓰이는가"])}${card("Part 2 · 비즈니스 활용",["10등급으로 나눠 승인 기준(컷오프)의 토대 만들기","부도만 볼 때와 수익을 연결할 때 컷오프 비교","마진·손실률 가정에 따른 전략별 컷오프 설정"])}</div><p class="note" style="margin-top:8px">모델 성능 비교와 10등급화(04)는 두 파트의 공통 기반이라 먼저 다룬다</p>
+ <div class="mw" style="margin-top:14px">${metrics([["30.7만 명","대출 신청자 · Kaggle Home Credit 데이터"],["8.07%","부도(상환 곤란) 비율"],["104개","모델 입력 변수 · 3개 CSV 결합"]])}</div>
+ <p class="mut" style="margin-top:18px">이화여자대학교 데이터사이언스대학원 · 신건영 (242DSN42)</p>`},
+{sec:35,no:"01. 데이터 소개",t:"30.7만 명의 신청 데이터, 부도는 8.07%뿐",b:()=>`${metrics([["307,511명","신청자 · application_train 122변수"],["1,716,428건","bureau 과거 거래 → 고객별 9변수로 집계"],["131개","SK_ID_CURR로 결합한 병합 후 변수"]])}<div style="margin-top:16px">${V.imb()}</div>${call(["불균형이 커서 <b>Accuracy 대신 AUC</b>로 평가","ROC-AUC · PR-AUC · KS 사용"])}`},
+{sec:35,no:"02. EDA",t:"부도와 관련이 큰 변수는 무엇인가",b:()=>V.eda()+call(["외부 신용점수가 <b>가장 강한 신호</b>","범주형 변수의 개별 효과는 작음 (V 0.06~0.08)"])},
+{sec:50,no:"03. 전처리",t:"누수 없이 만든 전처리: 131개 → 입력 104개 → 259열",b:()=>`${V.flow()}<div style="margin-top:16px">${table(["대상","처리","이유"],[["결측치","삭제하지 않고 보존(50% 초과 16개 포함), 결측 지시변수 추가","채우면 왜곡되고, 결측 여부 자체가 정보"],["이상치","삭제 대신 arcsinh로 크기만 압축, 오류 코드 365243만 NaN + 플래그","극단값이 부도와 관련(상위 0.1% 부도율 40.9%)"],["불균형 (부도 8.07%)","클래스 가중치 사용, SMOTE 제외","합성 샘플이 SHAP 설명을 바꿈"],["누수 방지","train으로만 fit, 4개 모델이 같은 전처리 공유","valid 정보가 학습에 섞이지 않게"]])}</div>`},
+{sec:40,no:"04. 모델 개발과 성능 평가",t:"네 모델의 성능 차이는 작다",b:()=>`${V.tv()}${V.models()}${V.metricHelp()}<div style="margin-top:14px">${V.aucBars()}</div>${call(["LightGBM·XGBoost 동률 수준 (SHAP은 XGBoost로 진행)","트리 모델은 학습 성능이 검증보다 0.05~0.07 높은 과적합 경향","그래도 검증 AUC는 과적합이 없는 LR보다 높음","비교 조건을 맞추려고 튜닝하지 않음"])}`},
+{sec:30,no:"04. 모델 개발과 성능 평가",t:"10등급으로 나누면 부도율이 단조롭게 증가한다",b:()=>V.gradeCmp()+call(["기준: validation 61,503명을 예측 점수 순서로 6,150명씩 10등분 (정답은 사용 안 함)","8~10등급(고객의 30%)이 <b>전체 부도의 66.6%</b>를 포착"])},
+{sec:80,no:"05. SHAP 분석",t:"",b:()=>`<div class="grid g2" style="align-items:stretch"><div class="card nb"><h3>무엇이 중심인가</h3><p class="note" style="margin:-4px 0 6px">변수 중요도 (평균 |SHAP|)</p>${V.shapTop()}</div><div class="card"><h3>얼마나 흔들리나</h3><p class="note" style="margin:-4px 0 6px">반복할 때 변수 중요도가 평균 대비 몇 % 흔들리는지 (CV)</p>${V.stabChart()}${bl(["표본 재추출: 같은 모델, 검증 표본만 다시 뽑음 → 매우 안정","시드 재학습: 모델을 새로 학습 → 더 흔들림 (1.18% → 4.83%)","변수 단위로 묶으면 완화 (4.83% → 2.83%)"])}</div></div><div class="card one" style="margin-top:16px"><h3>외부 점수만 쓰면 충분한가</h3><p class="note" style="margin:-4px 0 6px">외부 점수가 설명의 중심이어도, 자체 모형은 외부 점수가 놓치는 고객을 가려냄</p>${V.twoway()}</div><div class="card" style="margin-top:16px"><h3>외부 점수와 어긋난 고객</h3><p class="note" style="margin:-4px 0 6px">외부 점수가 안전한데 자체 모형이 위험으로 본 고객은 무엇이 다른가</p>${V.mismatch()}</div>${call(["외부 신용점수 2·3이 설명의 중심","그래도 자체 모형이 외부 점수만 쓸 때보다 더 잘 가려냄 (AUC 0.717 → 0.765)","시드 재학습이 표본 재추출보다 설명을 더 흔듦"])}`},
+{sec:65,no:"05. SHAP 분석 · 공정성",t:"성별 격차는 얼마나 있고, 성별을 빼면 사라지는가",b:()=>`<p style="margin:0 0 14px">SHAP에서 성별(CODE_GENDER)은 열을 합친 변수 단위로 보면 <b>5위</b>였다 (앞 화면의 자세히 보기). 그래서 <b>성별이 실제 승인 판정에 어떻게 쓰이는지</b>를 예측 결과로 따로 점검했다 (아래는 SHAP이 아니라 판정 결과 비교).</p><div class="grid g2" style="align-items:stretch"><div class="card"><h3>성별 격차는 있다</h3><p class="note" style="margin:-4px 0 6px">남성이 고위험으로 더 자주 분류됨</p>${V.fairChart()}${bl(["같은 등급이면 부도율은 비슷 (등급의 의미는 성별 간에 비슷)","그러나 정상 고객 중 고위험 판정(FPR): 남성 36.2%, 여성 22.1%","고위험 비율 F/M 0.615 (실제 부도율 비율 0.688)"])}</div><div class="card"><h3>성별을 빼도 남는다</h3><p class="note" style="margin:-4px 0 6px">성별 제외 후 재학습</p>${V.ablChart()}${bl(["격차는 약 40% 줄어듦: F/M 0.613 → 0.733 (AUC 손실 0.0022)","성별을 뺀 변수만으로 성별을 맞히는 AUC <b>0.893</b>","단서: FLAG_OWN_CAR 58%, OCCUPATION_TYPE 18%"])}</div></div>${call(["안정적인 설명 ≠ 받아들일 만한 설명"])}`},
+{sec:60,no:"06. 기대효과",t:"컷오프는 모형이 아니라 수익 구조와 전략이 정한다",b:()=>V.cases()},
+{sec:40,no:"결론",t:"세 가지 결론과 기대효과",b:()=>`${V.concl()}<div class="card" style="margin-top:16px"><h3>기대효과</h3><p class="note" style="margin:-4px 0 10px">심사 기준 수립과 모형 관리에 활용할 수 있다</p>${V.impact()}</div>`}];
+const DET=STEPS.flatMap(x=>x.det);
+V.gradeCmp=()=>{const lo=GR.slice(0,7).reduce((x,y)=>x+y,0)/7,hi=GR.slice(7).reduce((x,y)=>x+y,0)/3,cp=hi*3/(hi*3+lo*7)*100,gs=GR.reduce((x,y)=>x+y,0);return `<div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:stretch"><div class="card"><h3>이진분류로 보면</h3><p class="note" style="margin:-4px 0 6px">실제 부도자 100명 중 모델이 어떻게 예측했나 (XGBoost, 임계값 0.5)</p>${vbar([{l:"정상으로 예측 (놓침)",v:34.0,t:"34.0%",c:CG},{l:"부도로 예측",v:66.0,t:"66.0%",c:CR}],{w:380,h:320,max:100,unit:"%",label:"실제 부도자의 예측 결과"})}<p class="note" style="margin-top:6px">부도자 3명 중 1명은 정상으로 놓치고, 두 집단밖에 없어 어디까지 승인할지 고를 수 없음</p></div><div class="card"><h3>10등급으로 보면</h3><p class="note" style="margin:-4px 0 6px">같은 모델의 예측 점수를 순서대로 10칸으로 나눴을 때, 부도자 100명이 어디에 속했나</p>${vbar(GR.map((g,i)=>({l:String(i+1),v:g/gs*100,t:(g/gs*100).toFixed(1)+"%",c:i>=7?CR:CG})),{w:640,h:320,max:40,unit:"%",ref:{v:10,t:"균등 10%"},label:"등급별 부도자 비중"})}<p class="note" style="margin-top:6px">부도자가 위험 등급에 몰려 있어(10등급 34.8%) 승인 기준을 단계별로 고를 수 있음</p></div></div>${prac("금융권은 점수 대신 등급으로 승인 기준을 정함. 이 등급이 뒤의 컷오프의 토대")}`}
+const INL=new Set([6,9,10]);
+const DMAP=[[],[0,1],[],[6,2,5,3,4,7],[9,10],[8],[12,13],[14,15],[],[]];
+const SOF=["data","data","eda","prep","model","model","shap","shap","result","result"];
+DMAP.forEach((d,k)=>{PRES[k].d=d;PRES[k].st=SOF[k]});
+const FIRST=Object.fromEntries(STEPS.map(x=>[x.id,SOF.indexOf(x.id)]));
+/* ---------- 렌더링 ---------- */
+const $=s=>document.querySelector(s);
+let pi=0;
+const KO={
+"COMMONAREA_AVG":"공용 면적 평균","NONLIVINGAPARTMENTS_AVG":"비거주 아파트 수 평균","YEARS_BUILD_AVG":"건축 연수 평균","YEARS_BEGINEXPLUATATION_AVG":"건물 사용 연수 평균","TOTALAREA_MODE":"총 면적 최빈","NONLIVINGAREA_AVG":"비거주 면적 평균","LIVINGAREA_AVG":"거주 면적 평균","LIVINGAPARTMENTS_AVG":"거주 아파트 수 평균","LANDAREA_AVG":"토지 면적 평균","FLOORSMIN_AVG":"최저 층수 평균","FLOORSMAX_AVG":"최고 층수 평균","ENTRANCES_AVG":"출입구 수 평균","ELEVATORS_AVG":"엘리베이터 수 평균","BASEMENTAREA_AVG":"지하 면적 평균","APARTMENTS_AVG":"아파트 수 평균","FONDKAPREMONT_MODE":"건물 보수 유형","WALLSMATERIAL_MODE":"벽체 재료","NAME_TYPE_SUITE":"동행인 유형","HOUSETYPE_MODE":"주택 유형","EMERGENCYSTATE_MODE":"비상 상태 여부","AMT_REQ_CREDIT_BUREAU_*":"신용조회 횟수","AMT_REQ_CREDIT_BUREAU_YEAR":"신용조회 1년","AMT_REQ_CREDIT_BUREAU_QRT":"신용조회 분기","AMT_REQ_CREDIT_BUREAU_MON":"신용조회 월","AMT_REQ_CREDIT_BUREAU_WEEK":"신용조회 주","AMT_REQ_CREDIT_BUREAU_DAY":"신용조회 일","AMT_REQ_CREDIT_BUREAU_HOUR":"신용조회 시간",
+"EXT_SOURCE_1":"외부 신용점수 1","EXT_SOURCE_2":"외부 신용점수 2","EXT_SOURCE_3":"외부 신용점수 3","EXT_SOURCE":"외부 신용점수",
+"CREDIT_GOODS_RATIO":"상품가격 대비 대출금액 비율","EMPLOYED_YEARS":"근속연수","BUREAU_DEBT_CREDIT_RATIO":"대출 대비 타 기관 부채 비율",
+"AMT_ANNUITY":"월 상환액","AMT_CREDIT":"대출금액","AMT_GOODS_PRICE":"상품가격","AMT_INCOME_TOTAL":"연 소득","AGE_YEARS":"나이",
+"EDUCATION_Higher education":"학력 대졸 이상","CODE_GENDER":"성별","FLAG_OWN_CAR":"자동차 보유","OWN_CAR_AGE":"자동차 연식",
+"OCCUPATION_TYPE":"직업 유형","ORGANIZATION_TYPE":"근무 조직 유형","DAYS_EMPLOYED_ANOM":"근속일수 오류 표시","DAYS_EMPLOYED":"근속일수","DAYS_BIRTH":"출생일수",
+"DAYS_LAST_PHONE_CHANGE":"마지막 전화번호 변경일","CNT_FAM_MEMBERS":"가족 수","FLAG_EMP_PHONE":"직장 전화 보유",
+"REGION_RATING_CLIENT_W_CITY":"도시 반영 지역 등급","REGION_RATING_CLIENT":"지역 등급",
+"OBS_60_CNT_SOCIAL_CIRCLE":"주변인 관측 수 60일","OBS_30_CNT_SOCIAL_CIRCLE":"주변인 관측 수 30일","OBS_60":"주변인 관측 수 60일","OBS_30":"주변인 관측 수 30일",
+"DEF_60_CNT_SOCIAL_CIRCLE":"주변인 연체 수 60일","DEF_30_CNT_SOCIAL_CIRCLE":"주변인 연체 수 30일",
+"BUREAU_CREDIT_MEAN":"타 기관 평균 대출액(중복 변수)","BUREAU_AVG_CREDIT":"타 기관 평균 대출액","BUREAU_OVERDUE_MAX":"타 기관 최대 연체액","BUREAU_OVERDUE_SUM":"타 기관 연체 합계","BUREAU_DEBT_SUM":"타 기관 부채 합계",
+"HAS_HOUSING_INFO":"주거정보 유무","HOUSING_NA_CNT":"주거정보 결측 개수","EMPLOYED_AGE_RATIO":"나이 대비 근속 비율","SK_ID_CURR":"고객 번호","TARGET":"부도 여부"};
+const KRE=new RegExp("(?<![A-Za-z0-9_])("+Object.keys(KO).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![A-Za-z0-9_])","g");
+function wrapSvg(){document.querySelectorAll("#slide svg[role=img]").forEach(v=>{if(v.parentNode.classList.contains("sw"))return;const vb=(v.getAttribute("viewBox")||"").split(" ");if(+vb[2]<900)return;const w=document.createElement("div");w.className="sw";v.parentNode.insertBefore(w,v);w.appendChild(v)})}
+function koify(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];
+ while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{
+  if(n.parentElement.closest("[data-keep]"))return;
+  if(KRE.test(n.nodeValue)){KRE.lastIndex=0;n.nodeValue=n.nodeValue.replace(KRE,(k,_,off,str)=>/\(\s*$/.test(str.slice(0,off))?k:KO[k]+" ("+k+")")}KRE.lastIndex=0;
+ });
+}
+function more(x){
+ if(!x.d||!x.d.length)return"";
+ const inl=x.d.filter(n=>INL.has(n)),rest=x.d.filter(n=>!INL.has(n));
+ let h=inl.map(n=>{const d=DET[n];return `<section class="dsec"><h3>${d.t}<span>${d.s}</span></h3><div>${d.b()}</div></section>`}).join("");
+ if(rest.length)h+=`<div class="more"><div class="mh"><h3>자세히 보기 <small>${rest.length}개</small></h3><button class="btn s" type="button" id="all">모두 펼치기</button></div><div class="acc">${rest.map(n=>{const d=DET[n];return `<div class="ai"><button class="ah" type="button" aria-expanded="false"><span class="tt"><b>${d.t}</b><span>${d.s}</span></span><span class="ch">+</span></button><div class="ab"><div style="margin-top:14px">${d.b()}</div></div></div>`}).join("")}</div></div>`;
+ return h;
+}
+function rTabs(){
+ const cur=PRES[pi].st;
+ $("#tabs").innerHTML=STEPS.map(s=>`<button type="button" role="tab" class="tab" data-t="${s.id}" aria-selected="${cur==s.id}"><small>${s.no}</small>${s.title}</button>`).join("");
+}
+function rPresent(){
+ const x=PRES[pi];
+ const bd=x.b();const chip="";const core=(bd?`<section class="slide"><div class="eyebrow">${chip}${x.no}</div>${x.t?`<h2>${x.t}</h2>`:""}${bd}</section>`:`<div class="ph"><div class="eyebrow">${x.no}</div><h2>${x.t}</h2></div>`)+more(x);$("#slide").innerHTML=pi>0?`<div class="split"><div class="main">${core}</div>${rail(pi)}</div>`:core;
+ $("#dots").innerHTML=PRES.map((_,i)=>`<button type="button" aria-label="${i+1}번 화면" ${i==pi?'aria-current="true"':""} data-i="${i}"></button>`).join("");
+ $("#tm").textContent=`화면 ${pi+1} / ${PRES.length}`;
+ $("#prev").disabled=pi==0;$("#next").disabled=pi==PRES.length-1;
+ rTabs();koify($("#slide"));wrapSvg();
+ if(location.hash!=="#present-"+(pi+1))history.replaceState(null,"","#present-"+(pi+1));
+}
+function go(i,top){pi=i;rPresent();if(top!==false)window.scrollTo(0,0)}
+function route(){
+ const h=location.hash.replace("#","");
+ const m=/^present-(\d+)$/.exec(h),e=/^explore-([a-z]+)$/.exec(h);
+ if(m)pi=Math.min(PRES.length,Math.max(1,+m[1]))-1;
+ else if(e&&FIRST[e[1]]!==undefined)pi=FIRST[e[1]];
+ else pi=0;
+ rPresent();window.scrollTo(0,0);
+}
+/* 이벤트 */
+$("#prev").onclick=()=>{if(pi>0)go(pi-1)};$("#next").onclick=()=>{if(pi<PRES.length-1)go(pi+1)};
+$("#dots").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)go(FIRST[b.dataset.t])});
+$("#slide").addEventListener("click",e=>{
+ const all=e.target.closest("#all");
+ if(all){const items=[...document.querySelectorAll("#slide .ai")];const open=!items.every(i=>i.classList.contains("open"));items.forEach(i=>{i.classList.toggle("open",open);i.querySelector(".ah").setAttribute("aria-expanded",open)});all.textContent=open?"모두 접기":"모두 펼치기";return}
+ const ah=e.target.closest(".ah");
+ if(ah){const it=ah.parentElement;const o=!it.classList.contains("open");it.classList.toggle("open",o);ah.setAttribute("aria-expanded",o);return}
+ const cc=e.target.closest(".cchip");
+ if(cc){const box=cc.closest(".slide");box.querySelectorAll(".cchip").forEach(x=>x.setAttribute("aria-pressed",x==cc));box.querySelectorAll("[data-v^=c]").forEach(v=>v.hidden=v.dataset.v!="c"+cc.dataset.c);return}
+ const c=e.target.closest(".chip[data-k]");
+ if(c){const box=c.closest(".ab");box.querySelectorAll(".chip[data-k]").forEach(x=>x.setAttribute("aria-pressed",x==c));box.querySelectorAll("[data-v]").forEach(v=>v.hidden=v.dataset.v!=c.dataset.k);const s=box.querySelector("[data-s]");if(s)s.value="";box.querySelectorAll("tbody tr").forEach(r=>r.hidden=false)}
+});
+$("#slide").addEventListener("input",e=>{const s=e.target.closest("[data-s]");if(!s)return;const q=s.value.trim().toLowerCase();const box=s.closest(".ab");box.querySelectorAll("[data-v]:not([hidden]) tbody tr").forEach(r=>r.hidden=q&&!r.textContent.toLowerCase().includes(q))});
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,textarea,[contenteditable]")||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();$("#next").click()}
+ else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();$("#prev").click()}
+});
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
